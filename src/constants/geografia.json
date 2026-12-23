@@ -1,0 +1,81 @@
+[
+  {
+    "category": "Cartografia",
+    "subcategories": [
+      "Coordenadas Geográficas",
+      "Escalas",
+      "Projeções e Representações",
+      "Fuso Horário",
+      "Sensoriamento Remoto e Geoprocessamento"
+    ]
+  },
+  { "category": "Geologia", "subcategories": [] },
+  {
+    "category": "Geografia Física",
+    "subcategories": ["Relevo", "Solo", "Clima", "Vegetação", "Hidrografia"]
+  },
+  {
+    "category": "Agropecuária",
+    "subcategories": [
+      "Sistemas agrícolas",
+      "Agricultura tradicional",
+      "Modernização Agrícola",
+      "Pecuária",
+      "Agricultura brasileira",
+      "Questão Fundiária"
+    ]
+  },
+  {
+    "category": "População",
+    "subcategories": [
+      "Conceitos Demográficos",
+      "Crescimento",
+      "Migrações",
+      "Pirâmide etária",
+      "População brasileira"
+    ]
+  },
+  {
+    "category": "Urbanização",
+    "subcategories": [
+      "Noções Gerais de Urbanização",
+      "Urbanização em países desenvolvidos",
+      "Urbanização em países subdesenvolvidos",
+      "Hierarquia urbana",
+      "Urbanização brasileira"
+    ]
+  },
+  {
+    "category": "Industrialização",
+    "subcategories": ["Histórico", "Indústria mundial contemporânea", "Indústria brasileira"]
+  },
+  {
+    "category": "Energia",
+    "subcategories": [
+      "Produção e consumo mundial",
+      "Produção e consumo no Brasil",
+      "Fontes de energia e recursos naturais"
+    ]
+  },
+  {
+    "category": "Meio Ambiente na Geografia",
+    "subcategories": [
+      "Impactos e soluções no meio urbano",
+      "Impactos e soluções nos meios natural e rural",
+      "Mudanças climáticas",
+      "Aquecimento global"
+    ]
+  },
+  { "category": "Amazônia", "subcategories": [] },
+  { "category": "Integração Regional", "subcategories": [] },
+  { "category": "Globalização", "subcategories": [] },
+  { "category": "Desenvolvimento", "subcategories": [] },
+  { "category": "História da Geografia", "subcategories": ["Categorias de Análise da Geografia"] },
+  { "category": "Geografia Cultural", "subcategories": [] },
+  { "category": "Geografia Econômica", "subcategories": [] },
+  { "category": "Geografia Política", "subcategories": [] },
+  { "category": "Astronomia", "subcategories": [] },
+  { "category": "Regionalização Brasileira", "subcategories": [] },
+  { "category": "Atualidades", "subcategories": [] }
+  
+]

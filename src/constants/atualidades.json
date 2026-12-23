@@ -1,0 +1,49 @@
+[
+  { "category": "Atualidades do ano de 2026", "subcategories": [] },
+  { "category": "Atualidades do ano de 2025", "subcategories": [] },
+  { "category": "Atualidades do ano de 2024", "subcategories": [] },
+  { "category": "Atualidades do ano de 2023", "subcategories": [] },
+  { "category": "Atualidades do ano de 2022", "subcategories": [] },
+  { "category": "Atualidades do ano de 2021", "subcategories": [] },
+  { "category": "Atualidades do ano de 2020", "subcategories": [] },
+  { "category": "Atualidades do ano de 2019", "subcategories": [] },
+  { "category": "Atualidades do ano de 2018", "subcategories": [] },
+  { "category": "Atualidades do ano de 2017", "subcategories": [] },
+  { "category": "Atualidades do ano de 2016", "subcategories": [] },
+  { "category": "Atualidades do ano de 2015", "subcategories": [] },
+  { "category": "Atualidades do ano de 2014", "subcategories": [] },
+  { "category": "Atualidades do ano de 1994 ao ano de 2013", "subcategories": [] },
+  {
+    "category": "Política",
+    "subcategories": [
+      "Política no Brasil",
+      "Política Internacional",
+      "Guerras, Conflitos e Terrorismo na Atualidade"
+    ]
+  },
+  { "category": "Migração, Refugiados e Demografia na Atualidade", "subcategories": [] },
+  {
+    "category": "Economia na Atualidade",
+    "subcategories": ["Economia Nacional na Atualidade", "Economia Internacional na Atualidade"]
+  },
+  { "category": "América Latina na Atualidade", "subcategories": [] },
+  { "category": "Ciência, Tecnologia e Inovação na Atualidade", "subcategories": [] },
+  { "category": "Energia na Atualidade", "subcategories": [] },
+  {
+    "category": "Meio Ambiente, Sustentabilidade e Aquecimento Global na Atualidade",
+    "subcategories": []
+  },
+  { "category": "Desastres Naturais e Humanos na Atualidade", "subcategories": [] },
+  { "category": "Arte e Cultura na Atualidade", "subcategories": [] },
+  { "category": "Sociedade e Comportamento", "subcategories": [] },
+  {
+    "category": "Questões Sociais",
+    "subcategories": [
+      "Movimentos Sociais, Discriminação e Desigualdade: raça, classe e gênero",
+      "Educação nas Questões Sociais",
+      "Saúde",
+      "Trabalho, Transporte, Previdência e outras Questões Sociais"
+    ]
+  },
+  { "category": "Segurança Pública", "subcategories": [] }
+]

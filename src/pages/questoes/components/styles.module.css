@@ -1,0 +1,225 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: auto;
+  line-height: 1.625;
+  font-size: calc(16px * var(--question-font-scale, 1));
+  color: var(--foreground);
+}
+
+.content :global(.ref) {
+  font-size: calc(12px * var(--question-font-scale, 1));
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+
+/* Texto */
+.content p {
+  text-align: left;
+  margin-block: 8px;
+  font-size: calc(16px * var(--question-font-scale, 1));
+}
+
+.content p strong {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.content h3 {
+  text-align: center;
+  font-weight: 600;
+  font-size: calc(20px * var(--question-font-scale, 1));
+  margin-block: 12px 8px;
+  color: var(--foreground);
+}
+
+/* Links */
+.content a {
+  pointer-events: none;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Imagens */
+.content img {
+  max-width: min(500px, 100%);
+  max-height: 400px;
+  display: block;
+  margin: 8px auto;
+  object-fit: contain;
+}
+
+/* Listas */
+.content ul,
+.content ol {
+  margin-block: 8px;
+  padding-left: 2rem;
+}
+
+.content ul {
+  list-style-type: disc;
+}
+
+.content ol {
+  list-style-type: decimal;
+}
+
+.content ul li,
+.content ol li {
+  margin-block: 4px;
+}
+
+.content ul li strong,
+.content ol li strong {
+  font-weight: 600;
+}
+
+/* Citações */
+.content blockquote {
+  margin-block: 12px;
+  padding: 8px 16px;
+  border-left: 4px solid var(--border);
+  color: var(--muted-foreground);
+  background: color-mix(in oklch, var(--muted) 45%, transparent);
+  border-radius: 6px;
+  font-style: italic;
+  text-align: justify;
+}
+
+/* Tabelas */
+.content table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  margin: 16px auto;
+  font-size: calc(15px * var(--question-font-scale, 1));
+}
+
+.content table p {
+  margin: 0;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.content th {
+  background-color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--foreground);
+}
+
+.content td {
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  text-align: center;
+  color: var(--foreground);
+}
+
+.content tr:nth-child(even) {
+  background-color: color-mix(in oklch, var(--muted) 35%, transparent);
+}
+
+/* Código */
+.content code {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--muted);
+  color: var(--foreground);
+  font-size: 0.9em;
+}
+
+/* Quebras e elementos longos */
+.content pre,
+.content table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.content :global(.katex),
+.content :global(.MathJax) {
+  max-width: 100%;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .content {
+    font-size: calc(15px * var(--question-font-scale, 1));
+    line-height: 1.6;
+  }
+
+  .content p {
+    font-size: calc(15px * var(--question-font-scale, 1));
+    margin-block: 6px;
+  }
+
+  .content h3 {
+    font-size: calc(18px * var(--question-font-scale, 1));
+    margin-block: 10px 6px;
+  }
+
+  .content img {
+    max-height: 300px;
+  }
+
+  .content ul,
+  .content ol {
+    padding-left: 1.5rem;
+  }
+
+  .content blockquote {
+    padding: 7px 12px;
+    text-align: left;
+  }
+
+  .content table {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+    overflow-x: auto;
+    font-size: calc(13px * var(--question-font-scale, 1));
+  }
+
+  .content th,
+  .content td {
+    padding: 6px 8px;
+  }
+}
+
+.content :global(.numbered-line) {
+  display: inline-block;
+  max-width: 800px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: justify;
+  text-align-last: justify;
+}
+
+.content :global(.numbered-line):last-of-type {
+  text-align: left;
+  text-align-last: left;
+}
+
+.content :global(.numbered-line):not(:has(+ br + :global(.numbered-line))) {
+  text-align: left;
+  text-align-last: left;
+}
+
+.content :global(.numbered-line)::before {
+  content: attr(data-line-number);
+  display: inline-block;
+  width: 24px;
+  margin-right: 8px;
+  color: #c5c8cd;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: calc(10px * var(--question-font-scale, 1));
+  font-weight: 500;
+  line-height: inherit;
+  text-align: right;
+  vertical-align: baseline;
+  user-select: none;
+  pointer-events: none;
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "category": "História Geral",
+    "subcategories": [
+      "Fundamentos da História : Tempo, Memória e Cultura",
+      "Pré-História ou História Não-Escrita",
+      "Antiguidade Oriental (Egípcios, Mesopotâmicos, Persas, Indianos e Chineses)",
+      "Antiguidade Ocidental (Gregos, Romanos e Macedônios)",
+      "Medievalidade Europeia",
+      "Mundo Árabe : de Maomé ao Império",
+      "Bizantinos: encontro do ocidente com o oriente",
+      "Renascimento Científico, Artístico e Cultural",
+      "Movimentos de Reforma Religiosa: protestantes e católicos",
+      "Expansão Comercial a Marítima: a busca de novos mundos",
+      "Mercantilismo e a economia de Estados",
+      "Ocupação de novos territórios: Colonialismo",
+      "Revolução Intelectual do século XVIII: Iluminismo",
+      "Revolução Industrial",
+      "Construção de Estados e o Absolutismo",
+      "Construção do Estado Liberal: Independência das Treze Colônias (EUA)",
+      "Construção do Estado Liberal: Revolução Francesa",
+      "Construção do Estado Liberal: Independência das colônias latino-americanas",
+      "A estruturação do Estado norte-americano : território, cidadania e política",
+      "Revoluções Liberais na Europa : Ondas de 1820, 1830 e 1848",
+      "O Concerto europeu e o Sistema de Bismarck",
+      "Imperialismo e Colonialismo do século XIX",
+      "Primeira Guerra Mundial",
+      "Período Entre-Guerras: Revolução Russa de 1917",
+      "Período Entre-Guerras; Crise de 1929 e seus desdobramentos",
+      "Período Entre-Guerras: Totalitarismos",
+      "Segunda Grande Guerra – 1939-1945",
+      "Guerra Fria e seus desdobramentos",
+      "Questões no Oriente Médio do pós guerra",
+      "Descolonização Afro-asiática : novos Estados, nova arena internacional",
+      "Revolução Chinesa",
+      "Trinta anos de ouro: expansão do socialismo ( 1945- 1975)",
+      "Trinta anos de ouro: mundo capitalista (1945- 1975)",
+      "Crise dos anos 70 e Desmonte do “Welfare State”",
+      "Queda do Socialismo Real",
+      "Conflitos na antiga Europa do Leste",
+      "Questões Internacionais: história do tempo presente",
+      "Demandas políticas e sociais no mundo atual"
+    ]
+  },
+  {
+    "category": "História do Brasil",
+    "subcategories": [
+      "Pré-História Brasileira: Legado de povos nativos",
+      "Mercantilismo, Colonialismo e a ocupação portuguesa no Brasil",
+      "Período Colonial: produção de riqueza e escravismo",
+      "Processo de Independência: dos movimentos nativistas à libertação de Portugal",
+      "Brasil Monárquico – Primeiro Reinado 1822- 1831",
+      "Brasil Monárquico – Segundo Reinado 1831- 1889",
+      "República Oligárquica - 1889 a 1930",
+      "Era Vargas – 1930-1954",
+      "República de 1954 a 1964",
+      "República Autoritária : 1964- 1984",
+      "Reconstrução Democrática : Governo Sarney",
+      "Reconstrução Democrática: Governo Collor e o Impeachment",
+      "Reconstrução Democrática: Governos FHC",
+      "Reconstrução Democrática: Governos Lula e Dilma – (PT no poder)"
+    ]
+  },
+  {
+    "category": "História da América Latina",
+    "subcategories": [
+      "Civilizações Pré-Colombianas: Maias, Aztecas e Incas",
+      "Colonialismo espanhol: Ocupação e exploração do território americano",
+      "Independências das regiões hispano-americanas: México, América Central e América do Sul",
+      "Construção dos Estados Liberais na América Hispânica : século XIX",
+      "Primeira metade do século XX: Revolução Mexicana, peronismo e cardenismo",
+      "América Latina na segunda metade do século XX: revoluções, transformações e permanências",
+      "Guerra Fria e as ditaduras militares",
+      "Reconstrução da democracia e suas crises"
+    ]
+  }
+]

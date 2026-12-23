@@ -1,0 +1,66 @@
+[
+  {
+    "category": "O que é a Filosofia",
+    "subcategories": ["Filosofia e Conhecimento", "A Origem da Filosofia", "O Fazer Filosófico"]
+  },
+  {
+    "category": "Filosofia e a Grécia Antiga",
+    "subcategories": [
+      "Mito e Filosofia",
+      "Os Pré-Socráticos",
+      "Sócrates e a Maiêutica",
+      "Platão e o Mundo das Ideias",
+      "A Metafísica de Aristóteles"
+    ]
+  },
+  {
+    "category": "Conceitos Filosóficos",
+    "subcategories": [
+      "Definidos | Artículo Determinado",
+      "Indefinidos | Artículo Indeterminado",
+      "Neutro | Artículo Neutro",
+      "Contrações | Contraccíon o Formas Contraídas",
+      "Em Busca da Verdade",
+      "Ética e Liberdade",
+      "A Razão e seus Sentidos",
+      "Razão: Inata ou Adquirida?",
+      "Lógica: Nascimento e seus Elementos",
+      "Ontologia e a Natureza do ser",
+      "Filosofia da Cultura"
+    ]
+  },
+  {
+    "category": "O Sujeito Moderno",
+    "subcategories": [
+      "São Tomás e a Filosofia Medieval",
+      "O Método dos Modernos: Causalidade, Indução, Evidências",
+      "Teorias do Sujeito na Filosofia Moderna",
+      "Linguagem e Pensamento",
+      "Aspectos da Filosofia Contemporânea",
+      "A Consciência e os Limites do Conhecimento",
+      "Pensamento pós-moderno"
+    ]
+  },
+  {
+    "category": "A experiência do Sagrado",
+    "subcategories": [
+      "Vontade Divina e Liberdade Humana",
+      "O Conhecimento Humano e o Conhecimento Divino",
+      "Provas da Existência Divina: Ontologia, Cosmologia e Teleologia"
+    ]
+  },
+  {
+    "category": "A política",
+    "subcategories": [
+      "Do que Trata a Política?",
+      "A Política Grega (A República de Platão e a Política de Aristóteles)",
+      "Maquiavel e O Príncipe",
+      "Pensamentos Políticos - Karl Marx",
+      "Pensamentos políticos: Liberalismo",
+      "Os Contratualistas (Hobbes, Locke e Rousseau)",
+      "Filosofia Política e o Pensamento de Walter Benjamin",
+      "Estado de Natureza – Estado",
+      "Formas de Governo: Democracia e Representatividade"
+    ]
+  }
+]

@@ -1,0 +1,88 @@
+[
+  {
+    "category": "Adjetivos | Adjectives",
+    "subcategories": [
+      "Uso dos adjetivos | Use of adjectives",
+      "Comparativo e superlativo de adjetivos | Comparative and superlative",
+      "Oposto | Opposite"
+    ]
+  },
+  {
+    "category": "Advérbios e conjunções | Adverbs and conjunctions",
+    "subcategories": [
+      "Posição dos advérbios | Position of adverbs",
+      "Advérbios de: lugar, modo, tempo e freqüência | Adverbs of: place, manner, time and frequency",
+      "Os advérbios (grau, a finalidade, contraste ...) | Adverbs (degree, purpose, contrast...)"
+    ]
+  },
+  { "category": "Artigos | Articles", "subcategories": [] },
+  {
+    "category": "Determinantes e quantificadores | Determiners and quantifiers",
+    "subcategories": []
+  },
+  {
+    "category": "Substantivos e compostos | Nouns and compounds",
+    "subcategories": [
+      "Substantivos contáveis e incontáveis | Countable and uncountable",
+      "Plural dos substantivos | Plural of nouns"
+    ]
+  },
+  { "category": "Números | Numbers", "subcategories": [] },
+  { "category": "Preposições | Prepositions", "subcategories": [] },
+  {
+    "category": "Pronomes | Pronouns",
+    "subcategories": [
+      "Pronome objetivo | Objective pronoun",
+      "Pronome possessivo adjetivo | Possessive adjective",
+      "Pronome possessivo substantivo | Possessive pronoun",
+      "Pronome reflexivo | Reflexive Pronoun",
+      "Pronome demonstrativo | Demonstrative pronoun",
+      "Pronome relativo | Relative clauses",
+      "Pronomes interrogativos | Question words",
+      "Pronome subjetivo | Subjective pronoun",
+      "Pronome indefinido | Indefinite Pronouns"
+    ]
+  },
+  { "category": "Palavras conectivas | Connective words", "subcategories": [] },
+  { "category": "Tag questions", "subcategories": [] },
+  {
+    "category": "Verbos | Verbs",
+    "subcategories": [
+      "Presente simples | Simple present",
+      "Presente progressivo | Present continuous",
+      "Presente perfeito | Present perfect",
+      "Presente perfeito progressivo | Present perfect continuous",
+      "Passado simples | Simple past",
+      "Passado progressivo | Past continuous",
+      "Passado perfeito | Past perfect",
+      "Passado perfeito progressivo | Past perfect continuous",
+      "Futuro simples | Simple future",
+      "Futuro progressivo | Future continuous",
+      "Futuro perfeito | Future perfect",
+      "Futuro perfeito progressivo | Future perfect continuous",
+      "Infinitivo e gerúndio | Infinitive and gerund",
+      "Imperativo | Imperative",
+      "Verbos modais | Modal verbs",
+      "Verbos frasais | Phrasal verbs"
+    ]
+  },
+  { "category": "Voz Ativa e Passiva | Passive and Active Voice", "subcategories": [] },
+  { "category": "Orações condicionais | Conditional Clauses", "subcategories": [] },
+  { "category": "Discurso direto e indireto | Reported speech", "subcategories": [] },
+  { "category": "Vocabulário | Vocabulary", "subcategories": [] },
+  { "category": "Falso Cognatos | False Cognates", "subcategories": [] },
+  { "category": "Sinônimos | Synonyms", "subcategories": [] },
+  {
+    "category": "Formação de palavras (prefixos e sufixos) | Word formation (prefix and suffix)",
+    "subcategories": []
+  },
+  { "category": "Análise sintática | Syntax Parsing", "subcategories": [] },
+  {
+    "category": "Aspectos linguísticos | Linguistic aspects",
+    "subcategories": ["Pronúncia e Som | Pronunciation and Sound"]
+  },
+  { "category": "Caso genitivo | Genitive case", "subcategories": [] },
+  { "category": "Interpretação de texto | Reading comprehension", "subcategories": [] },
+  { "category": "Tradução | Translation", "subcategories": [] },
+  { "category": "Ensino da Língua Estrangeira Inglesa", "subcategories": [] }
+]

@@ -1,0 +1,154 @@
+[
+  {
+    "category": "Ortografia",
+    "subcategories": [
+      "Grafia e Emprego de Iniciais Maiúsculas",
+      "Parônimos e Homônimos",
+      "Emprego do hífen",
+      "Acentuação Gráfica: Proparoxítonas, Paroxítonas, Oxítonas e Hiatos",
+      "Acentuação Gráfica: acento diferencial"
+    ]
+  },
+  {
+    "category": "Morfologia",
+    "subcategories": [
+      "Estrutura das Palavras: Radical, Desinência, Prefixo e Sufixo",
+      "Formação das Palavras: Composição, Derivação, Hibridismo, Onomatopeia e Abreviação",
+      "Artigos",
+      "Numerais",
+      "Substantivos",
+      "Adjetivos",
+      "Advérbios",
+      "Preposições",
+      "Conjunções: Relação de causa e consequência",
+      "Interjeições"
+    ]
+  },
+  {
+    "category": "Morfologia - Verbos",
+    "subcategories": [
+      "Estrutura do verbo (radical, vogal temática, desinências)",
+      "Flexão verbal de tempo (presente, pretérito, futuro)",
+      "Flexão verbal de modo (indicativo, subjuntivo, imperativo)",
+      "Flexão verbal de número (singular, plural)",
+      "Flexão verbal de pessoa (1ª, 2ª, 3ª pessoa)",
+      "Flexão de voz (ativa, passiva, reflexiva)",
+      "Formas nominais do verbo (particípio, gerúndio, infinitivo)",
+      "Formação do imperativo",
+      "Verbos auxiliares",
+      "Emprego do infinitivo (Infinitivo impessoal, Infinitivo  pessoal)",
+      "Locução Verbal",
+      "Classificação dos verbos (Regulares, Irregulares, Defectivos, Abundantes, Unipessoais, Pronominais)"
+    ]
+  },
+  {
+    "category": "Morfologia - Pronomes",
+    "subcategories": [
+      "Pronomes pessoais retos",
+      "Pronomes pessoais oblíquos",
+      "Pronome de tratamento",
+      "Pronomes possessivos",
+      "Pronomes demonstrativos",
+      "Pronomes relativos",
+      "Pronomes Indefinidos",
+      "Pronomes Interrogativos",
+      "Colocação Pronominal"
+    ]
+  },
+  {
+    "category": "Sintaxe",
+    "subcategories": [
+      "Análise sintática",
+      "Termos essenciais da oração: Sujeito e Predicado",
+      "Termos integrantes da oração: Objeto direto, Objeto indireto, Complemento nominal, Agente da Passiva",
+      "Termos integrantes da oração: predicativo do sujeito e predicativo do objeto",
+      "Vocativo e Termos Acessórios da Oração: Adjunto Adnominal, Diferença entre Adjunto Adnominal e Complemento Nominal, Adjunto Adverbial e Aposto",
+      "Regência",
+      "Concordância verbal, Concordância nominal",
+      "Orações coordenadas assindéticas",
+      "Uso dos conectivos",
+      "Orações coordenadas sindéticas: Aditivas, Adversativas, Alternativas, Conclusivas...",
+      "Orações subordinadas adjetivas: Restritivas, Explicativas",
+      "Orações subordinadas substantivas: Subjetivas, Objetivas diretas, Objetivas indiretas...",
+      "Orações subordinadas adverbiais: Causal, Comparativa, Consecutiva, Concessiva, Condicional...",
+      "Orações subordinadas reduzidas"
+    ]
+  },
+  {
+    "category": "Pontuação",
+    "subcategories": [
+      "Uso da Vírgula",
+      "Uso do ponto e vírgula",
+      "Uso do ponto, do ponto de exclamação e do ponto de interrogação",
+      "Uso dos dois-pontos",
+      "Uso das reticências",
+      "Uso das aspas",
+      "Parênteses",
+      "Travessão",
+      "Orações Intercaladas"
+    ]
+  },
+  { "category": "Funções morfossintáticas da palavra SE", "subcategories": [] },
+  {
+    "category": "Funções morfossintáticas da palavra QUE",
+    "subcategories": ["Funções morfossintáticas da palavra QUE"]
+  },
+  {
+    "category": "Funções morfossintáticas da palavra COMO",
+    "subcategories": ["Funções morfossintáticas da palavra COMO"]
+  },
+  { "category": "Funções morfossintáticas da palavra ATÉ", "subcategories": [] },
+  { "category": "Funções morfossintáticas da palavra SÓ", "subcategories": [] },
+  { "category": "Funções morfossintáticas da palavra MESMO", "subcategories": [] },
+  { "category": "Crase", "subcategories": ["Crase"] },
+  {
+    "category": "Problemas da língua culta",
+    "subcategories": [
+      "Por que- porque/ porquê/ por quê",
+      "Onde-aonde",
+      "Mas-mais",
+      "Cessão-sessão/secção/seção",
+      "Há-a",
+      "Senão- se não",
+      "Ao invés de- em vez de",
+      "Ao encontro- de encontro",
+      "Acerca de- Há cerca de",
+      "A fim de- afim",
+      "Demais- de mais",
+      "À-toa- à toa",
+      "Dia-a-dia - dia a dia",
+      "Tampouco- tão pouco",
+      "Mal-Mau"
+    ]
+  },
+  {
+    "category": "Interpretação de Textos",
+    "subcategories": [
+      "Noções Gerais de Compreensão e Interpretação de Texto",
+      "Tipologia Textual",
+      "Tipos de Discurso: Direto, Indireto e Indireto Livre",
+      "Gêneros Textuais",
+      "Significação Contextual de Palavras e Expressões. Sinônimos e Antônimos.",
+      "Variação Linguística",
+      "Denotação e Conotação",
+      "Funções da Linguagem: emotiva, apelativa, referencial, metalinguística, fática e poética.",
+      "Intertextualidade",
+      "Figuras de Linguagem",
+      "Vícios da linguagem",
+      "Coesão e coerência",
+      "Paralelismo sintático e semântico",
+      "Redação - Reescritura de texto"
+    ]
+  },
+  {
+    "category": "Fonologia",
+    "subcategories": [
+      "Noções de Fonética",
+      "Fonemas e Letras",
+      "Divisão Silábica",
+      "Sílaba: Monossílabos, Dissílabos, Trissílabos, Polissílabos",
+      "Encontros vocálicos: Ditongo, Tritongo, Hiato",
+      "Encontros consonantais: Dígrafos"
+    ]
+  }
+]

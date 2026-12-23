@@ -1,0 +1,59 @@
+[
+  {
+    "category": "Artes Cênicas e Educação",
+    "subcategories": [
+      "Educação Teatral",
+      "Formação do Espectador",
+      "Práticas Pedagógicas em Artes Cênicas",
+      "Artes Corporais",
+      "Artes Gráficas",
+      "Expressão Bidimensional e Tridimensional",
+      "Mídias e Artes Visuais"
+    ]
+  },
+  { "category": "História e Atualidades das Artes Cênicas", "subcategories": [] },
+  { "category": "Linguagem e Encenação Teatral", "subcategories": [] },
+  {
+    "category": "Políticas Públicas para Artes Cênicas",
+    "subcategories": [
+      "Artes Cênicas e Legislação",
+      "Artes Cênicas e Órgãos de Fomento",
+      "Artes Cênicas e Preservação",
+      "Estética e Crítica das Artes",
+      "Multimídias e Tecnologias",
+      "Musicalidade e Corporeidade",
+      "Percepção da Forma e da Cor",
+      "Recursos Gráficos e Digitais",
+      "Suportes Bidimensionais e Tridimensionais"
+    ]
+  },
+  { "category": "Projetos e Ações Artístico-culturais", "subcategories": [] },
+  { "category": "Arte Educação", "subcategories": [] },
+  { "category": "Cultura e Patrimônio", "subcategories": [] },
+  { "category": "História e Atualidades das Artes Plásticas", "subcategories": [] },
+  {
+    "category": "Linguagens e Suporte em Artes Plásticas",
+    "subcategories": [
+      "Estética e Crítica das Artes",
+      "Multimídias e Tecnologias",
+      "Musicalidade e Corporeidade",
+      "Percepção da Forma e da Cor",
+      "Recursos Gráficos e Digitais",
+      "Suportes Bidimensionais e Tridimensionais"
+    ]
+  },
+  { "category": "Projeto e Processo Criativo", "subcategories": [] },
+  {
+    "category": "Linguagens em Artes Visuais",
+    "subcategories": [
+      "Artes Corporais",
+      "Artes Gráficas",
+      "Expressão Bidimensional e Tridimensional",
+      "Mídias e Artes Visuais"
+    ]
+  },
+  { "category": "Composição nas Artes Visuais", "subcategories": [] },
+  { "category": "Projetos em Artes Visuais", "subcategories": [] },
+  { "category": "Teorias da Comunicação e Semiótica", "subcategories": [] },
+  { "category": "História, Estética e Crítica das Artes Visuais", "subcategories": [] }
+]

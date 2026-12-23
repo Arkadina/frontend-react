@@ -1,0 +1,67 @@
+[
+  { "category": "Fonética | Fonética", "subcategories": [] },
+  { "category": "Acentuação | El Acento y la Tilde", "subcategories": [] },
+  {
+    "category": "Artigos | Artículos",
+    "subcategories": [
+      "Definidos | Artículo Determinado",
+      "Indefinidos | Artículo Indeterminado",
+      "Neutro | Artículo Neutro",
+      "Contrações | Contraccíon o Formas Contraídas"
+    ]
+  },
+  {
+    "category": "Pronomes | Pronombres",
+    "subcategories": [
+      "Demonstrativos | Pronombres Demonstrativos",
+      "Formas Átonas | Adjetivos Posesivos",
+      "Formas Tônicas | Posesivos",
+      "Numerais | Numerales",
+      "Pronome Reflexivo | Pronombre Reflexivo, Complemento Directo e Indirecto",
+      "Pessoais | Pronombres Personales",
+      "Pronome Relativo | Pronombres Relativos, Exclamativos e Interrogativos",
+      "Uso de tú-usted | El Uso del “Tú” y el “Usted”"
+    ]
+  },
+  { "category": "Preposições | Prepocisiones", "subcategories": [] },
+  { "category": "Substantivo | Sustantivo", "subcategories": [] },
+  { "category": "Adjetivos em Espanhol | Adjetivos", "subcategories": [] },
+  {
+    "category": "Flexão do Nome | Flexíon de las Palabras",
+    "subcategories": ["Gênero | Género", "Número | Número", "Apócope | Apócope"]
+  },
+  {
+    "category": "Advérbios e Locuções Adverbiais | Adverbios y Locuciones Adverbiales",
+    "subcategories": []
+  },
+  {
+    "category": "Verbos | Verbos",
+    "subcategories": [
+      "Modo Verbal (Indicativo, Subjuntivo e Imperativo) | Modo Verbal (Indicativo, Subjuntivo e Imperativo)",
+      "Tempos Verbais do Indicativo | Tiempos Verbales del Indicativo (Presente, Pretérito Perfecto Simple o Compuesto, Pretérito Imperfecto, Pretérito Pluscuamperfecto, Futuro Simple o Compuesto)",
+      "Tempos Verbais do Subjuntivo | Tiempos Verbales en Subjuntivo (Presente, Pretérito Imperfecto o Perfecto, Pretérito Pluscuamperfecto)",
+      "Imperativo | Imperativo Afirmativo y Negativo",
+      "Formas Nominais | Formas no Personales (Infinitivo, Gerúndio y Particípio)",
+      "Flexão de Voz (Voz Ativa e Passiva) | Las Voces del Verbo (Activa y Pasiva)"
+    ]
+  },
+  { "category": "Conjunções | Conjunciones", "subcategories": [] },
+  { "category": "Análise Sintática | Análisis Sintáctico", "subcategories": [] },
+  { "category": "Interpretação de Texto | Comprensión de Lectura", "subcategories": [] },
+  {
+    "category": "Vocabulário | Vocabulario",
+    "subcategories": [
+      "Sinônimos | Sinónimo",
+      "Antônimos | Antónimo",
+      "Falsos Cognatos | Falsos Amigos",
+      "Heterogenéricos | Heterogenéricos",
+      "Significação Contextual de Palavras e Expressões | Significacción Contextual de Palabras y Expresiones",
+      "Homônimos | Homónimos",
+      "Tradução | Traducción"
+    ]
+  },
+  {
+    "category": "Ensino da Língua Estrangeira Espanhola | Enseñanza y Aprendizaje del Español como Lengua Extranjera",
+    "subcategories": []
+  }
+]

@@ -1,0 +1,97 @@
+[
+  {
+    "category": "Moléculas, células e tecidos",
+    "subcategories": [
+      "A química da vida",
+      "Uma visão geral da célula",
+      "A célula ao microscópio eletrônico",
+      "Estrutura e fisiologia da Membrana Plasmática",
+      "Introdução ao metabolismo energético",
+      "Fotossíntese",
+      "Respiração celular e fermentação",
+      "Núcleo interfásico e código genético",
+      "Transcrição e Tradução",
+      "Ciclo Celular",
+      "Mitose",
+      "Meiose",
+      "Gametogênese",
+      "Estudo dos tecidos"
+    ]
+  },
+  {
+    "category": "Hereditariedade e diversidade da vida",
+    "subcategories": [
+      "Introdução à genética: 1ª e 2ª leis de Mendel",
+      "A herança dos grupos sanguíneos",
+      "Mutações e alterações cromossômicas",
+      "Herança ligada ao sexo",
+      "Câncer"
+    ]
+  },
+  {
+    "category": "Identidade dos seres vivos",
+    "subcategories": [
+      "Características dos seres vivos",
+      "Classificação biológica",
+      "Vírus e bactérias",
+      "Protistas e algas",
+      "Fungos",
+      "Introdução aos estudos das Plantas",
+      "Briófitas e Pteridófitas",
+      "Gimnospermas e Angiospermas",
+      "Introdução ao Estudo dos Animais",
+      "Esponjas e Cnidários",
+      "Platelmintos e Nematódeos",
+      "Anelídeos e Moluscos",
+      "Artrópodes",
+      "Equinodermos, Cefalocordados e Urocordados",
+      "Vertebrados",
+      "Evolução humana",
+      "Sistema Digestório Humano",
+      "Sistema Respiratório Humano",
+      "Sistema Circulatório Humano",
+      "Sistema Excretor Humano",
+      "Sistema Endócrino Humano",
+      "Sistema Imunológico",
+      "Sistema Nervoso Humano",
+      "Sistema Reprodutor Humano",
+      "Sistema Esquelético e Muscular Humano",
+      "Órgãos dos sentidos",
+      "Embriologia humana"
+    ]
+  },
+  {
+    "category": "Ecologia e ciências ambientais",
+    "subcategories": [
+      "Níveis de organização da vida",
+      "Cadeias e teias alimentares",
+      "Ciclos biogeoquímicos",
+      "Dinâmica de populações",
+      "Relações ecológicas",
+      "Sucessão ecológica",
+      "Biomas brasileiros",
+      "Problemas ambientais e medidas de conservação"
+    ]
+  },
+  {
+    "category": "Origem e evolução da vida",
+    "subcategories": ["Biologia como ciência", "A origem da vida na Terra", "Evolução biológica"]
+  },
+  {
+    "category": "Qualidade de vida das populações humanas",
+    "subcategories": [
+      "IST´s e Métodos contraceptivos",
+      "Drogas",
+      "Principais doenças endêmicas no Brasil",
+      "Hábitos alimentares e exercícios físicos"
+    ]
+  },
+  {
+    "category": "Legislação em Biologia",
+    "subcategories": [
+      "Decreto nº 88.438 de 1983 - Regulamentação do exercício da profissão de biólogo",
+      "Resoluções do Conselho Federal de Biologia - CFBio",
+      "Resoluções dos Conselhos Regionais de Biologia – CRBio"
+    ]
+  }
+]

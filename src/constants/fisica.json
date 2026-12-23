@@ -1,0 +1,97 @@
+[
+  { "category": "Conteúdos Básicos", "subcategories": ["Grandezas e Unidades", "Vetores"] },
+  {
+    "category": "Cinemática",
+    "subcategories": [
+      "Fundamentos da Cinemática",
+      "Movimento Retilíneo Uniforme",
+      "Movimento Retilíneo Uniformemente Variado",
+      "Gráficos do MRU e MRUV",
+      "Queda Livre",
+      "Lançamento Vertical",
+      "Lançamento Horizontal",
+      "Lançamento Oblíquo",
+      "Cinemática Vetorial",
+      "MCU - Movimento Circular Uniforme",
+      "MCUV - Movimento Circular Uniformemente Variado"
+    ]
+  },
+  {
+    "category": "Dinâmica",
+    "subcategories": [
+      "Leis de Newton",
+      "Plano Inclinado e Atrito",
+      "Máquina de Atwood  e Associação de Blocos",
+      "Trabalho e Energia",
+      "Impulso e Quantidade de Movimento",
+      "Colisão",
+      "Energia Mecânica e sua Conservação"
+    ]
+  },
+  {
+    "category": "Gravitação Universal",
+    "subcategories": ["Leis de Kepler", "Força Gravitacional e Satélites"]
+  },
+  {
+    "category": "Estática e Hidrostática",
+    "subcategories": [
+      "Estática - Momento da Força/Equilíbrio e Alavancas",
+      "Pressão",
+      "Hidrostática"
+    ]
+  },
+  {
+    "category": "Física Térmica - Termologia",
+    "subcategories": [
+      "Calorimetria",
+      "Termologia/Termometria",
+      "Temperatura e Escalas Termométricas",
+      "Calor Sensível",
+      "Calor Latente",
+      "Dilatações",
+      "Gás Ideal",
+      "Transformações Gasosas",
+      "1ª Lei da Termodinâmica",
+      "2ª Lei da Termodinâmica - Ciclo de Carnot e Máquinas Térmicas"
+    ]
+  },
+  {
+    "category": "Oscilação e Ondas",
+    "subcategories": ["Movimento Harmônico", "Ondas e Propriedades Ondulatórias", "Acústica"]
+  },
+  {
+    "category": "Ótica",
+    "subcategories": [
+      "Óptica Geométrica",
+      "Reflexão",
+      "Refração",
+      "Espelhos Planos",
+      "Espelhos Esféricos",
+      "Lentes",
+      "Instrumentos Ópticos"
+    ]
+  },
+  {
+    "category": "Eletricidade",
+    "subcategories": [
+      "Cargas Elétricas e Eletrização",
+      "Eletrostática e Lei de Coulomb. Força Elétrica.",
+      "Eletrodinâmica - Corrente Elétrica",
+      "Resistores e Potência Elétrica",
+      "Associação de Resistores",
+      "Circuitos Elétricos e Leis de Kirchhoff"
+    ]
+  },
+  {
+    "category": "Magnetismo",
+    "subcategories": [
+      "Magnetismo Elementar",
+      "Indução e Transformadores Elétricos",
+      "Campo e Força Magnética"
+    ]
+  },
+  {
+    "category": "Física Moderna",
+    "subcategories": ["Teoria Quântica", "Física Atômica e Nuclear", "Relatividade"]
+  }
+]

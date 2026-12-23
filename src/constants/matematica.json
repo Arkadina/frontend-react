@@ -1,0 +1,115 @@
+[
+  {
+    "category": "Aritmética e Problemas",
+    "subcategories": [
+      "Sistemas de Numeração  e  Operações Fundamentais",
+      "Números Primos e Divisibilidade",
+      "MMC e MDC",
+      "Frações e Números Decimais",
+      "Razão e Proporção; e Números Proporcionais",
+      "Sistema de Unidade de Medidas",
+      "Regra de Três",
+      "Médias",
+      "Porcentagem",
+      "Juros Simples"
+    ]
+  },
+  {
+    "category": "Álgebra",
+    "subcategories": [
+      "Potência",
+      "Radical",
+      "Problemas",
+      "Produtos Notáveis e Fatoração",
+      "Equação de 2º Grau e Problemas de 2º Grau",
+      "Equações Biquadradas e Equações Irracionais"
+    ]
+  },
+  {
+    "category": "Funções",
+    "subcategories": [
+      "Função de 1º Grau ou Função Afim, Problemas com Equação e Inequações",
+      "Função Exponencial",
+      "Função de 2º Grau ou Função Quadrática e Inequações",
+      "Logaritmos",
+      "Equação Logarítmica",
+      "Inequação Logarítmica",
+      "Função Logarítmica",
+      "Função Modular"
+    ]
+  },
+  {
+    "category": "Progressões",
+    "subcategories": ["Progressão Aritmética - PA", "Progressão Geométrica - PG"]
+  },
+  {
+    "category": "Trigonometria",
+    "subcategories": [
+      "Seno, Cosseno e Tangente",
+      "Lei dos Senos",
+      "Lei dos Cossenos",
+      "Secante, Cossecante e Cotangente e Ângulos Notáveis",
+      "Círculo Trigonométrico",
+      "Relação Fundamental (sen²x+cos²x=1)",
+      "Arcos",
+      "Identidades Trigonométricas",
+      "Redução ao 1º Quadrante",
+      "Funções Trigonométricas e Funções Trigonométricas Inversas"
+    ]
+  },
+  { "category": "Combinatória em Matemática", "subcategories": [] },
+  { "category": "Probabilidade", "subcategories": [] },
+  { "category": "Binômio de Newton", "subcategories": [] },
+  {
+    "category": "Geometria Plana",
+    "subcategories": [
+      "Ângulos - Lei Angular de Thales",
+      "Polígonos",
+      "Polígonos Regulares",
+      "Triângulos",
+      "Semelhança de Triângulo",
+      "Relações Métricas no Triângulo Retângulo",
+      "Relações Trigonométricas no Triângulo Retângulo, Leis dos Senos e Cossenos.",
+      "Quadriláteros",
+      "Circunferências e Círculos",
+      "Áreas e Perímetros"
+    ]
+  },
+  {
+    "category": "Geometria Analítica",
+    "subcategories": [
+      "Pontos e Retas",
+      "Estudo da Reta",
+      "Cônicas",
+      "Circunferências",
+      "Elipse",
+      "Hipérbole",
+      "Parábola"
+    ]
+  },
+  {
+    "category": "Geometria Espacial",
+    "subcategories": ["Poliedros", "Prismas", "Pirâmides", "Cilindro", "Cone", "Esfera"]
+  },
+  {
+    "category": "Algebra Linear",
+    "subcategories": [
+      "Matrizes",
+      "Determinantes",
+      "Sistemas Lineares",
+      "Álgebra Linear - Equações Lineares, Espaço Vetorial e Transformações Lineares e Matrizes"
+    ]
+  },
+  { "category": "Complexos", "subcategories": [] },
+  { "category": "Polinômios", "subcategories": [] },
+  { "category": "Equações Polinomiais", "subcategories": [] },
+  { "category": "Limite", "subcategories": [] },
+  { "category": "Derivada", "subcategories": [] },
+  { "category": "Integral", "subcategories": [] },
+  { "category": "Algoritmo", "subcategories": [] },
+  { "category": "Física Matemática", "subcategories": [] },
+  { "category": "Estatística", "subcategories": [] },
+  { "category": "Matemática Financeira", "subcategories": [] },
+  { "category": "Raciocínio Lógico", "subcategories": [] },
+  { "category": "Análise de Tabelas e Gráficos", "subcategories": [] }
+]

@@ -1,0 +1,104 @@
+[
+  {
+    "category": "Transformações Químicas",
+    "subcategories": [
+      "Sistemas Gasosos - Lei, Teoria Cinética, Equação e Mistura dos Gases. Princípio de Avogadro.",
+      "Teoria Atômica: Modelo atômico de Dalton, Thomson, Rutherford, Rutherford-Bohr",
+      "Transformações Químicas: elementos químicos, tabela periódica e reações químicas",
+      "Teoria Atômica: átomos e sua estrutura - número atômico, número de massa, isótopos, massa atômica"
+    ]
+  },
+  {
+    "category": "Representação das transformações químicas",
+    "subcategories": [
+      "Fórmulas, Balanceamento e Leis ponderais das reações químicas",
+      "Grandezas: massa, volume, mol, massa molar, constante de Avogadro e Estequiometria."
+    ]
+  },
+  {
+    "category": "Substâncias e suas propriedades",
+    "subcategories": [
+      "Transformações: Estados Físicos e Fenômenos",
+      "Estudo da matéria: substâncias, misturas, processos de separação.",
+      "Interações Atômicas: Ligações Iônicas, Ligações Covalentes e Ligações Metálicas. Ligas Metálicas.",
+      "Interações Atômicas: Geometria Molecular, Polaridade da ligação e da Molécula, Forças Intermoleculares e Número de Oxidação."
+    ]
+  },
+  {
+    "category": "Soluções e Substâncias Inorgânicas",
+    "subcategories": [
+      "Substâncias Inorgânicas: dissociação iônica e ionização, conceitos de ácido-base.",
+      "Substâncias Inorgânicas e suas características: Ácidos, Bases, Sais e Óxidos. Reações de Neutralização.",
+      "Soluções: características, tipos de concentração, diluição, mistura, titulação e soluções coloidais.",
+      "Propriedades Coligativas: Tonoscopia, Ebulioscopia, Crioscopia e Pressão Osmótica."
+    ]
+  },
+  {
+    "category": "Transformações Químicas e Energia",
+    "subcategories": [
+      "Termoquímica: Energia Calorífica, Calor de reação, Entalpia, Equações e Lei de Hess.",
+      "Eletroquímica: Oxirredução, Potenciais Padrão de Redução, Pilha, Eletrólise e Leis de Faraday.",
+      "Radioatividade: Reações de Fissão e Fusão Nuclear, Desintegração Radioativa e Radioisótopos.",
+      "Termodinâmica: Energia Interna, Trabalho, Energia Livre de Gibbs e Entropia"
+    ]
+  },
+  {
+    "category": "Cinética Química",
+    "subcategories": ["Velocidade de Reação, Energia de Ativação, Concentração, Pressão, Temperatura e Catalisador"]
+  },
+  {
+    "category": "Equilíbrio Químico",
+    "subcategories": [
+      "Sistemas Homogêneos: Constantes: Kc e Kp. Deslocamento do Equilíbrio: Fatores.",
+      "Sistemas Homogêneos: Equilíbrio Iônico: Conceitos, Diluição de Ostwald, Efeito do Íon Comum.",
+      "Sistemas Homogêneos: Equilíbrio Químico na Água: pH e pOH, Indicadores Ácido-Base,  Solução Tampão.",
+      "Sistemas Homogêneos: Solubilidade dos Sais, Hidrólise dos Sais e Curvas de Titulação.",
+      "Sistemas Heterogêneos: Produto de Solubilidade (Kps)."
+    ]
+  },
+  {
+    "category": "Química Orgânica",
+    "subcategories": [
+      "Cálculo numérico",
+      "Cadeias Carbônicas: Características e Classificações do Átomo do Carbono, Tipos de Ligação e Hibridação. Tipos de Cadeias Carbônicas e Fórmulas. Séries: Homóloga, Isóloga e Heteróloga.",
+      "Principais Funções Orgânicas: Hidrocarbonetos: Alcano, Alceno, Alcino, Alcadieno, Ciclos Alcano e Alceno, Aromáticos. Haletos.",
+      "Principais Funções Orgânicas: Funções Oxigenadas: Álcool, Fenol e Enol.",
+      "Principais Funções Orgânicas: Funções Oxigenadas: Cetona, Aldeído, Éter, Éster, Ácido Carboxílico, Anidrido Orgânico e Cloreto de Ácido.",
+      "Principais Funções Orgânicas: Funções Nitrogenadas: Amina, Amida, Nitrila, Isonitrila e Nitro Composto.",
+      "Propriedades Físicas dos Compostos Orgânicos: Polaridade das Ligações e Moléculas, Forças Intermoleculares, Ponto de Fusão e Ponto de Ebulição, Solubilização das Substâncias Orgânicas.",
+      "Propriedades Químicas dos Compostos Orgânicos: Número de Oxidação do Carbono. Efeitos Eletrônicos. Caráter Ácido-Base.",
+      "Tipos de Reações Orgânicas: Substituição, Adição e Eliminação.",
+      "Tipos de Reações Orgânicas: Oxidação, Redução e Polimerização.",
+      "Tipos de Reagentes e Mecanismos das Reações Orgânicas.",
+      "Isomeria: Isomeria Plana: Cadeia, Posição, Compensação, Função e Tautomeria.",
+      "Isomeria: Isomeria Espacial: Isomeria Geométrica (cis-trans) e Isomeria Óptica.",
+      "Glicídios, Lipídios, Aminoácidos e Proteínas.",
+      "Surfactantes",
+      "Polímeros - Plásticos e Borrachas"
+    ]
+  },
+  {
+    "category": "Relações da Química com as Tecnologias, a Sociedade e o Meio Ambiente",
+    "subcategories": []
+  },
+  {
+    "category": "Técnicas de Laboratório",
+    "subcategories": ["Segurança Química e Normas Gerais", "Vidrarias", "Equipamentos e Técnicas Básicas"]
+  },
+  {
+    "category": "Legislação Profissional em Química",
+    "subcategories": [
+      "Resolução Ordinária nº 927 de 1970 - Código de Ética dos Profissionais da Química",
+      "Resolução Normativa nº 29 de 1971 do CFQ - Fiscalização e Penalidades",
+      "Regimentos Internos do Conselhos Regionais de Química"
+    ]
+  },
+  {
+    "category": "Energias Químicas no Cotidiano",
+    "subcategories": [
+      "Petróleo, Gás Natural e Carvão, Madeira, Hulha, Biomassa, Biocombustíveis e Energia Nuclear",
+      "Chuva Ácida e Efeito Estufa"
+    ]
+  },
+  { "category": "Teorias e Práticas para o Ensino de Química", "subcategories": [] }
+]

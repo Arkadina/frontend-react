@@ -1,0 +1,84 @@
+[
+  {
+    "category": "O nascimento da sociologia",
+    "subcategories": [
+      "Revolução e transformação social",
+      "Sociologia como ciência",
+      "Auguste Comte e o positivismo"
+    ]
+  },
+  {
+    "category": "Relação entre Indivíduo e Sociedade",
+    "subcategories": [
+      "Karl Marx e as Classes Sociais",
+      "Émile Durkheim e os Fatos Sociais",
+      "Max Weber e a Ação Social"
+    ]
+  },
+  {
+    "category": "O processo de socialização",
+    "subcategories": [
+      "Instituições sociais, normas e valores",
+      "Socialização primária: família",
+      "Socialização secundária: educação"
+    ]
+  },
+  {
+    "category": "Cultura e sociedade",
+    "subcategories": [
+      "Noção antropológica de cultura",
+      "Cultura de massa e indústria cultural",
+      "Etnocentrismo e diversidade cultural",
+      "Cultura e identidade nacional"
+    ]
+  },
+  {
+    "category": "Política, poder e Estado",
+    "subcategories": [
+      "Teorias clássicas do Estado",
+      "Conceito de poder",
+      "Democracia e representação política"
+    ]
+  },
+  {
+    "category": "Mundo do trabalho",
+    "subcategories": [
+      "A divisão social do trabalho",
+      "Mudanças na indústria: Fordismo e Taylorismo",
+      "Globalização, reestruturação produtiva e mudanças recentes do trabalho"
+    ]
+  },
+  {
+    "category": "Cidadania e movimentos sociais",
+    "subcategories": [
+      "Sociedade civil",
+      "Direitos civis, políticos e sociais",
+      "Movimentos sociais no Brasil"
+    ]
+  },
+  {
+    "category": "Meio ambiente e sociedade",
+    "subcategories": [
+      "Natureza e sociedade",
+      "A questão ambiental",
+      "Diferentes correntes do ambientalismo"
+    ]
+  },
+  {
+    "category": "As cidades e os espaços urbanos",
+    "subcategories": [
+      "Processo de urbanização",
+      "Segregação socioespacial e políticas públicas urbanas",
+      "Violência e conflitos urbanos"
+    ]
+  },
+  {
+    "category": "Estratificação e desigualdade social",
+    "subcategories": [
+      "Formas de estratificação social",
+      "Desigualdades de raça, classe e gênero",
+      "Desigualdade social no Brasil"
+    ]
+  },
+  { "category": "Sociologia Jurídica", "subcategories": [] }
+]

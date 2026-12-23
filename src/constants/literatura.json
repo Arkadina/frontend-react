@@ -1,0 +1,38 @@
+[
+  {
+    "category": "Gêneros Literários",
+    "subcategories": [
+      "Classificação dos Gêneros Literários",
+      "Gênero Lírico",
+      "Gênero Épico ou Narrativo",
+      "Gênero Dramático"
+    ]
+  },
+  {
+    "category": "Estilística",
+    "subcategories": [
+      "Versificação - Metrificação",
+      "Versificação - Ritmo e Estrofes",
+      "Versificação - Rimas",
+      "Versificação - Poemas de Forma Fixa"
+    ]
+  },
+  {
+    "category": "Escolas Literárias",
+    "subcategories": [
+      "Quinhentismo",
+      "Barroco",
+      "Arcadismo",
+      "Romantismo",
+      "Simbolismo",
+      "Parnasianismo",
+      "Naturalismo",
+      "Realismo",
+      "Vanguardas Europeias",
+      "Modernismo",
+      "Modernismo: Concretismo",
+      "Modernismo: Tendências contemporâneas"
+    ]
+  },
+  { "category": "Teoria Literária", "subcategories": [] }
+]
