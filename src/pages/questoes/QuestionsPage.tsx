@@ -12,6 +12,7 @@ export default function QuestionsPage() {
         title="Questões"
         description="Filtre por disciplina, banca ou dificuldade e responda no seu ritmo."
         className="print:hidden"
+        variant="attached"
       />
       <QuestionList />
     </div>

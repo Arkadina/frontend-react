@@ -11,7 +11,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { InstitutionList } from "@/constants/institutions";
 import { cn } from "@/lib/utils";
@@ -107,26 +106,6 @@ export function InstitutionLogo({ institution, size = "md" }: { institution: str
         </span>
       )}
     </span>
-  );
-}
-
-export function InstitutionSelect({ value, onChange }: { value: string | null; onChange: (value: string) => void }) {
-  return (
-    <Select value={value ?? ""} onValueChange={(next) => next && onChange(next)}>
-      <SelectTrigger className="w-full">
-        <SelectValue placeholder="Selecione" />
-      </SelectTrigger>
-      <SelectContent>
-        {Object.values(InstitutionList).map((item) => (
-          <SelectItem key={item.value} value={item.value}>
-            <span className="flex items-center gap-2">
-              {item.logo && <img src={item.logo} alt="" className="size-4 object-contain" />}
-              {item.label}
-            </span>
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
   );
 }
 

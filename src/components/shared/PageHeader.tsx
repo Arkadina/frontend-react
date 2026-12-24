@@ -19,13 +19,26 @@ type PageHeaderProps = {
   /** Conteúdo extra abaixo do título (selos, metadados). */
   children?: ReactNode;
   className?: string;
+  /**
+   * "band": faixa branca de ponta a ponta, separada do conteúdo. "attached": a faixa emenda no bloco seguinte.
+   * "plain": sem faixa, para quando o cabeçalho já está dentro do conteúdo.
+   */
+  variant?: "band" | "attached" | "plain";
 };
 
 /** Cabeçalho das páginas do app: o mesmo do site público, com espaço para ações. */
-export default function PageHeader({ breadcrumb, title, description, actions, children, className }: PageHeaderProps) {
+export default function PageHeader({
+  breadcrumb,
+  title,
+  description,
+  actions,
+  children,
+  className,
+  variant = "band",
+}: PageHeaderProps) {
   const items: Crumb[] = [{ label: "Início", href: "/" }, ...breadcrumb];
 
-  return (
+  const header = (
     <header className={cn("page-container py-6", className)}>
       <nav aria-label="Navegação estrutural">
         <ol className="flex flex-wrap items-center gap-1.5 text-[13px] text-muted-foreground">
@@ -61,4 +74,8 @@ export default function PageHeader({ breadcrumb, title, description, actions, ch
       {children}
     </header>
   );
+
+  if (variant === "plain") return header;
+
+  return <div className={cn("bg-background", variant === "band" && "mb-6 border-b border-border")}>{header}</div>;
 }

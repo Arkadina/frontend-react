@@ -22,6 +22,7 @@ import { getAllSubjects } from "@/utils/subjects";
 
 import { linkQuestions, searchQuestions, type QuestionSearch } from "@/pages/admin/lib/api";
 import { plainText, type ExamRow } from "@/pages/admin/lib/types";
+import { useInstitutionOptions } from "@/pages/admin/lib/useInstitutionOptions";
 import { Field } from "@/pages/admin/components/form";
 
 const ALL = "__all__";
@@ -44,6 +45,7 @@ function useDebounced<T>(value: T, delay = 350) {
 }
 
 export default function AddQuestionsDialog({ exam, linkedIds, nextNumber, onAdded }: Props) {
+  const institutions = useInstitutionOptions();
   const [open, setOpen] = useState(false);
   const [filters, setFilters] = useState<QuestionSearch>({
     text: "",
@@ -137,9 +139,9 @@ export default function AddQuestionsDialog({ exam, linkedIds, nextNumber, onAdde
             </SelectTrigger>
             <SelectContent>
               <SelectItem value={ALL}>Todas instituições</SelectItem>
-              {Object.values(InstitutionList).map((item) => (
-                <SelectItem key={item.value} value={item.value}>
-                  {item.label}
+              {institutions.map((item) => (
+                <SelectItem key={item} value={item}>
+                  {InstitutionList[item]?.label ?? item}
                 </SelectItem>
               ))}
             </SelectContent>

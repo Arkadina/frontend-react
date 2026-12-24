@@ -17,12 +17,12 @@ import {
   Field,
   FormSection,
   InstitutionLogo,
-  InstitutionSelect,
   StatusPill,
   TagInput,
   ToggleRow,
   inputNumber,
 } from "@/pages/admin/components/form";
+import { InstitutionSelect } from "@/pages/admin/components/InstitutionSelect";
 import { SaveBar } from "@/pages/admin/components/SaveBar";
 
 const SUBJECTS = getAllSubjects().map((subject) => subject.name);

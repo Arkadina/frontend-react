@@ -7,6 +7,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-canvas: var(--canvas);
   --color-surface: var(--surface);
   --color-surface-foreground: var(--surface-foreground);
   --color-primary-soft: var(--primary-soft);
@@ -65,7 +66,8 @@
    * ───────────────────────────────────────────────────────────────────── */
 
   /* Superfícies */
-  --background: oklch(1 0 0); /* branco: páginas e cabeçalhos */
+  --canvas: oklch(0.99 0 0); /* branco levemente acinzentado: fundo das páginas */
+  --background: oklch(1 0 0); /* branco: campos e cabeçalhos */
   --foreground: oklch(0.208 0.042 265.755); /* slate-900 */
   --surface: oklch(0.968 0.007 247.896); /* slate-100: faixas e áreas de filtro */
   --surface-foreground: oklch(0.208 0.042 265.755);
@@ -120,6 +122,7 @@
 }
 
 .dark {
+  --canvas: oklch(0.129 0.042 264.695);
   --background: oklch(0.129 0.042 264.695); /* slate-950 */
   --foreground: oklch(0.984 0.003 247.858); /* slate-50 */
   --surface: oklch(0.17 0.042 265); /* entre slate-950 e slate-900 */

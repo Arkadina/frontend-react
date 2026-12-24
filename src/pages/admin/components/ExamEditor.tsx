@@ -18,12 +18,12 @@ import {
   Field,
   FormSection,
   InstitutionLogo,
-  InstitutionSelect,
   StatusPill,
   TagInput,
   ToggleRow,
   inputNumber,
 } from "@/pages/admin/components/form";
+import { InstitutionSelect } from "@/pages/admin/components/InstitutionSelect";
 import { SaveBar } from "@/pages/admin/components/SaveBar";
 import PopulateQuestions from "@/pages/admin/components/PopulateQuestions";
 

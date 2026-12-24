@@ -253,7 +253,7 @@ function ExamResultPage() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-[60vh] w-full items-center justify-center bg-background">
+      <div className="flex min-h-[60vh] w-full items-center justify-center">
         <div className="text-center">
           <div className="mx-auto mb-3 h-5 w-5 animate-spin rounded-full border-2 border-muted-foreground/30 border-t-foreground" />
           <p className="text-sm font-medium text-muted-foreground">Carregando resultado...</p>

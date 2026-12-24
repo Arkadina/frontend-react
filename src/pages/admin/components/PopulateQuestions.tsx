@@ -45,11 +45,11 @@ import {
   ConfirmDialog,
   Field,
   FormSection,
-  InstitutionSelect,
   Segmented,
   StatusPill,
   ToggleRow,
 } from "@/pages/admin/components/form";
+import { InstitutionSelect } from "@/pages/admin/components/InstitutionSelect";
 
 /* ------------------------------------------------------------------ */
 /* Types                                                               */

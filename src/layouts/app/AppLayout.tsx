@@ -33,7 +33,7 @@ export default function AppLayout() {
         <MathJaxProvider>
           <SidebarProvider defaultOpen={isSidebarOpen()}>
             <AppSidebar />
-            <SidebarInset className="min-w-0">
+            <SidebarInset className="min-w-0 bg-canvas print:bg-transparent">
               <Header />
               <div className="flex min-w-0 flex-1">
                 <Suspense fallback={<PageLoader />}>

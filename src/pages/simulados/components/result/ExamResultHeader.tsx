@@ -73,6 +73,7 @@ function ExamResultHeader({ exam, overall, attemptDate }: Props) {
   return (
     <>
       <PageHeader
+        variant="plain"
         className="px-0 pb-0 sm:px-0"
         breadcrumb={[
           { label: "Simulados", href: "/simulados" },
