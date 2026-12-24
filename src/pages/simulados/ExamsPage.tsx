@@ -68,6 +68,8 @@ export default function ExamsPage() {
 
     return (examSeries ?? [])
       .filter((series) => {
+        // Série sem prova não vira cartão, então também não entra na contagem nem nos anos.
+        if (!series.exams?.length) return false;
         const firstExam = series.exams?.[0];
         const seriesMatch = series.title?.toLowerCase().includes(search);
         const examMatch = series.exams?.some(
@@ -88,6 +90,8 @@ export default function ExamsPage() {
       })
       .sort((a, b) => compareSeries(a, b, sortOrder));
   }, [examSeries, inputValue, subjectFilter, typeFilter, sortOrder]);
+
+  const seriesGroups = useMemo(() => groupByYear(filteredData, sortOrder), [filteredData, sortOrder]);
 
   useEffect(() => {
     if (!user || examSeries !== null) return;
@@ -275,7 +279,13 @@ export default function ExamsPage() {
           {(activeTab === "explore" ? examSeries : userExamAttempts) !== null && resultCount > 0 && (
             <p className="text-sm text-muted-foreground" aria-live="polite">
               <strong className="font-semibold tabular-nums text-foreground">{formatNumber(resultCount)}</strong>{" "}
-              {resultCount === 1 ? "encontrado" : "encontrados"}
+              {activeTab === "explore"
+                ? resultCount === 1
+                  ? "simulado"
+                  : "simulados"
+                : resultCount === 1
+                  ? "encontrado"
+                  : "encontrados"}
             </p>
           )}
 
@@ -290,9 +300,21 @@ export default function ExamsPage() {
           )}
 
           {activeTab === "explore" && filteredData.length > 0 && (
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {filteredData.map((series) => (
-                <ExamCard key={series.id} series={series} />
+            <div className="flex flex-col gap-8">
+              {seriesGroups.map(({ year, series }) => (
+                <section key={year ?? "all"} aria-label={year ? `Simulados de ${year}` : undefined}>
+                  {year && (
+                    <div className="mb-4 flex items-center gap-3">
+                      <h2 className="text-sm font-semibold tabular-nums text-foreground">{year}</h2>
+                      <span className="h-px flex-1 bg-border" aria-hidden />
+                    </div>
+                  )}
+                  <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                    {series.map((item) => (
+                      <ExamCard key={item.id} series={item} />
+                    ))}
+                  </div>
+                </section>
               ))}
             </div>
           )}
@@ -344,6 +366,28 @@ function compareSeries(a: ExamSeriesType, b: ExamSeriesType, sortOrder: ExamSort
 
   const dateDifference = Date.parse(String(b.created_at)) - Date.parse(String(a.created_at));
   return sortOrder === "recent" ? dateDifference : -dateDifference;
+}
+
+/**
+ * Separa os simulados por ano da prova, na direção da ordem escolhida. Por questões ou duração a lista
+ * fica inteira (`year: null`): dividir por ano desmancharia a ordem.
+ */
+function groupByYear(seriesList: ExamSeriesType[], sortOrder: ExamSort) {
+  if (sortOrder !== "recent" && sortOrder !== "oldest") return [{ year: null, series: seriesList }];
+
+  const groups = new Map<number, ExamSeriesType[]>();
+  for (const series of seriesList) {
+    const year = Number(series.year) || 0;
+    groups.set(year, [...(groups.get(year) ?? []), series]);
+  }
+
+  return Array.from(groups)
+    .sort(([a], [b]) => {
+      // Sem ano vai sempre para o fim.
+      if (!a || !b) return a ? -1 : 1;
+      return sortOrder === "recent" ? b - a : a - b;
+    })
+    .map(([year, series]) => ({ year: year ? String(year) : "Sem ano", series }));
 }
 
 function compareAttempts(a: ExamAttemptExtendedType, b: ExamAttemptExtendedType, sortOrder: ExamSort) {

@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { toast } from "sonner";
 import { FileQuestion, Search, Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -17,20 +16,20 @@ import type { QuestionsAnswerWithQuestion, UserList } from "@/types";
 export default function ListIdPage() {
   const supabase = createClient();
   const { id } = useParams() as { id: string };
+  const navigate = useNavigate();
 
   // TODO: permitir que o usuário escolha mostrar as questões já respondidas com o gabarito.
 
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [questionsAnswers, setQuestionsAnswers] = useState<QuestionsAnswerWithQuestion[]>([]);
   const [list, setList] = useState<UserList | null>(null);
+  const [hasError, setHasError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   async function getList(listId: string) {
     const { data, error } = await supabase.from("lists").select("*").eq("id", listId).single();
 
-    if (error) {
-      toast.error("Erro ao buscar lista.");
-      throw error;
-    }
+    if (error) throw error;
     return data as UserList;
   }
 
@@ -42,33 +41,57 @@ export default function ListIdPage() {
       .order("created_at", { ascending: true })
       .order("id", { ascending: true });
 
-    if (error) {
-      toast.error("Erro ao buscar questões.");
-      throw error;
-    }
+    if (error) throw error;
 
-    return data as QuestionsAnswerWithQuestion[];
+    // A questão vem nula quando foi apagada ou não está mais visível: sem ela não há o que mostrar.
+    return (data as QuestionsAnswerWithQuestion[]).filter((questionAnswer) => questionAnswer.question);
   }
 
   useEffect(() => {
+    // Ao trocar de lista, a resposta da anterior é ignorada.
+    let ignore = false;
+
     (async () => {
       setIsLoading(true);
-      const [listData, questionsAnswersData] = await Promise.all([getList(id), getQuestionsAnswers(id)]);
-
-      // TODO: o created_at de lists_answers é sobrescrito pelo de questions no join.
-      if (listData) {
+      setHasError(false);
+      try {
+        const [listData, questionsAnswersData] = await Promise.all([getList(id), getQuestionsAnswers(id)]);
+        if (ignore) return;
+        // TODO: o created_at de lists_answers é sobrescrito pelo de questions no join.
         setList(listData);
         setQuestionsAnswers(questionsAnswersData);
+      } catch (error) {
+        if (ignore) return;
+        console.error("Erro ao buscar lista:", error);
+        setHasError(true);
       }
-
       setIsLoading(false);
     })();
-  }, [id]);
+
+    return () => {
+      ignore = true;
+    };
+  }, [id, attempt]);
 
   const totalQuestions = questionsAnswers.length;
   const totalAnswered = questionsAnswers.filter((questionAnswer) => questionAnswer.is_answered).length;
   usePageTitle(list?.name ?? "Lista");
   const isCompleted = totalQuestions > 0 && totalQuestions === totalAnswered;
+
+  if (hasError && !isLoading) {
+    return (
+      <main className="page-container py-16 text-center">
+        <h1 className="text-lg font-semibold">Não foi possível abrir esta lista</h1>
+        <p className="mt-2 text-sm text-muted-foreground">Ela pode ter sido apagada, ou houve uma falha na conexão.</p>
+        <div className="mt-6 flex justify-center gap-3">
+          <Button variant="outline" onClick={() => navigate("/listas")}>
+            Minhas listas
+          </Button>
+          <Button onClick={() => setAttempt((value) => value + 1)}>Tentar de novo</Button>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="w-full pb-12">

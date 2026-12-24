@@ -33,6 +33,7 @@ import {
   formatDate,
   formatTokens,
   usePlanStatus,
+  type PlanStatus,
 } from "@/layouts/app/header/UserPlanBadge";
 
 import CheckoutDialog from "@/pages/planos/components/CheckoutDialog";
@@ -47,10 +48,10 @@ import {
   type PlanKey,
 } from "@/pages/planos/components/pricing";
 
-const TABS: { value: PlansTab; label: string; description: string; icon: LucideIcon }[] = [
-  { value: "overview", label: "Meu plano", description: "Validade e uso", icon: Gauge },
-  { value: "purchases", label: "Compras", description: "Histórico de pagamentos", icon: Receipt },
-  { value: "plans", label: "Planos", description: "Assinar ou mudar", icon: Sparkles },
+const TABS: { value: PlansTab; label: string; icon: LucideIcon }[] = [
+  { value: "overview", label: "Meu plano", icon: Gauge },
+  { value: "purchases", label: "Compras", icon: Receipt },
+  { value: "plans", label: "Planos", icon: Sparkles },
 ];
 
 const DAY = 86_400_000;
@@ -72,39 +73,30 @@ export default function PlansDialog() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="flex h-[min(92dvh,700px)] w-[calc(100%-1rem)] max-w-none flex-col gap-0 overflow-hidden rounded-xl [--dialog-p:0px] sm:max-w-5xl md:flex-row [&>[data-slot=dialog-close]]:hidden">
           {/* Navegação (desktop) */}
-          <aside className="hidden w-[240px] shrink-0 flex-col border-r border-border/60 bg-muted/30 p-4 md:flex">
-            <div className="px-2 pb-4 pt-1">
-              <DialogTitle className="text-base font-semibold">Assinatura</DialogTitle>
-              <DialogDescription className="text-xs text-muted-foreground">
-                Seu plano, compras e upgrades
-              </DialogDescription>
+          <aside className="hidden w-[232px] shrink-0 flex-col border-r border-border bg-sidebar px-4 pb-4 pt-7 md:flex">
+            {/* Mesma altura e tamanho do título do conteúdo, para as duas colunas começarem juntas. */}
+            <div className="mb-5 px-[11px]">
+              <DialogTitle className="text-lg font-semibold leading-7 tracking-tight">Assinatura</DialogTitle>
+              <DialogDescription className="text-sm text-muted-foreground">Plano e pagamentos</DialogDescription>
             </div>
-            <nav className="space-y-1">
-              {TABS.map((item) => {
-                const Icon = item.icon;
-                const active = tab === item.value;
+            <nav aria-label="Assinatura" className="space-y-1.5">
+              {TABS.map(({ value, label, icon: Icon }) => {
+                const active = tab === value;
                 return (
                   <button
-                    key={item.value}
+                    key={value}
                     type="button"
-                    onClick={() => setTab(item.value)}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setTab(value)}
                     className={cn(
-                      "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors",
-                      active ? "bg-background ring-1 ring-border/60" : "hover:bg-background/60",
+                      "flex h-10 w-full items-center gap-3 rounded-lg px-[11px] text-left text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
+                      active
+                        ? "bg-primary/15 font-semibold text-primary-soft-foreground dark:bg-primary/30"
+                        : "font-medium text-sidebar-foreground/80 hover:bg-primary-soft hover:text-primary-soft-foreground",
                     )}
                   >
-                    <span
-                      className={cn(
-                        "flex size-8 items-center justify-center rounded-lg",
-                        active ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground",
-                      )}
-                    >
-                      <Icon className="size-4" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-sm font-medium">{item.label}</span>
-                      <span className="block truncate text-xs text-muted-foreground">{item.description}</span>
-                    </span>
+                    <Icon className="size-[18px] shrink-0" strokeWidth={1.75} />
+                    {label}
                   </button>
                 );
               })}
@@ -172,7 +164,7 @@ function CloseButton({ onClick }: { onClick: () => void }) {
 function CurrentPlanChip({ planKey, className }: { planKey: PlanKey; className?: string }) {
   const { icon: Icon, label } = USER_PLANS[planKey];
   return (
-    <div className={cn("flex items-center gap-3 rounded-xl border border-border/60 bg-background p-3", className)}>
+    <div className={cn("flex items-center gap-3 border-t border-border px-[11px] pt-4", className)}>
       <span className={cn("flex size-9 items-center justify-center rounded-lg", PLAN_STYLE[planKey].dot)}>
         <Icon className="size-4" />
       </span>
@@ -217,7 +209,6 @@ function OverviewTab({ planKey, onSeePlans }: { planKey: PlanKey; onSeePlans: ()
           ),
         )
       : null;
-  const aiPercent = ai?.monthly_limit ? Math.min(100, (ai.used / ai.monthly_limit) * 100) : 0;
   const included = FEATURE_ROWS.filter((row) => row[planKey] !== false);
 
   return (
@@ -292,7 +283,8 @@ function OverviewTab({ planKey, onSeePlans }: { planKey: PlanKey; onSeePlans: ()
 
       {/* Uso */}
       <p className="mb-2.5 mt-6 text-xs font-semibold text-muted-foreground">Uso</p>
-      <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+      <AiTokensCard planKey={planKey} usage={ai} loading={isLoading} />
+      <div className="mt-2.5 grid gap-2.5 sm:grid-cols-3">
         <UsageTile
           icon={CheckCircle2}
           label="Questões hoje"
@@ -317,34 +309,7 @@ function OverviewTab({ planKey, onSeePlans }: { planKey: PlanKey; onSeePlans: ()
           loading={usageLoading}
           bar={style.bar}
         />
-        <div className="rounded-xl bg-muted/50 p-2.5">
-          <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <Sparkles className="size-3" />
-            IA no mês
-          </p>
-          {isLoading ? (
-            <div className="mt-1.5 h-4 w-12 animate-pulse rounded bg-muted" />
-          ) : ai && ai.monthly_limit > 0 ? (
-            <>
-              <p className="mt-1 text-sm font-semibold tabular-nums">
-                {formatTokens(ai.used)}
-                <span className="font-normal text-muted-foreground"> / {formatTokens(ai.monthly_limit)}</span>
-              </p>
-              <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-muted">
-                <div
-                  className={cn("h-full rounded-full", aiPercent >= 90 ? "bg-warning" : style.bar)}
-                  style={{ width: `${aiPercent}%` }}
-                />
-              </div>
-            </>
-          ) : (
-            <p className="mt-1 text-sm font-semibold text-muted-foreground">Indisponível</p>
-          )}
-        </div>
       </div>
-      {ai?.resets_at && ai.monthly_limit > 0 && (
-        <p className="mt-2 text-xs text-muted-foreground">Os tokens de IA renovam em {formatDate(ai.resets_at)}.</p>
-      )}
 
       {/* Inclui */}
       <p className="mb-2.5 mt-6 text-xs font-semibold text-muted-foreground">Seu plano inclui</p>
@@ -359,6 +324,80 @@ function OverviewTab({ planKey, onSeePlans }: { planKey: PlanKey; onSeePlans: ()
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/** "1 milhão" por extenso; o resto usa a forma curta ("41,8 mil"). */
+const formatTokenTotal = (n: number) => (n === 1_000_000 ? "1 milhão" : formatTokens(n));
+
+/** Saldo de tokens de IA do mês: quanto resta, quanto já foi e quando renova. */
+function AiTokensCard({
+  planKey,
+  usage,
+  loading,
+}: {
+  planKey: PlanKey;
+  usage: PlanStatus["usage"];
+  loading: boolean;
+}) {
+  if (loading) return <div className="h-[126px] animate-pulse rounded-xl bg-muted/60" />;
+
+  if (!usage || usage.monthly_limit <= 0) {
+    return (
+      <div className="rounded-xl border border-border/60 p-4">
+        <p className="text-sm font-semibold">Tokens de IA neste mês</p>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {planKey === "free"
+            ? "A IA está disponível nos planos Premium e Complete."
+            : "Não foi possível carregar o uso de IA."}
+        </p>
+      </div>
+    );
+  }
+
+  const { used, monthly_limit: total, resets_at: resetsAt } = usage;
+  const percent = Math.min(100, (used / total) * 100);
+  const percentLabel = percent > 0 && percent < 1 ? "menos de 1%" : `${Math.floor(percent)}%`;
+  const low = percent >= 90;
+  const days = resetsAt ? Math.max(0, Math.ceil((new Date(resetsAt).getTime() - Date.now()) / DAY)) : null;
+
+  return (
+    <div className="rounded-xl border border-border/60 p-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <p className="text-sm font-semibold">Tokens de IA neste mês</p>
+        {resetsAt && (
+          <p className="text-xs text-muted-foreground">
+            Renovam em {new Date(resetsAt).toLocaleDateString("pt-BR", { day: "numeric", month: "short" })},{" "}
+            {days === 0 ? "hoje" : `daqui a ${days} ${days === 1 ? "dia" : "dias"}`}
+          </p>
+        )}
+      </div>
+      <p className="mt-2 flex items-baseline gap-2">
+        <span className={cn("text-2xl font-bold tabular-nums tracking-tight", low && "text-warning-strong")}>
+          {formatTokenTotal(Math.max(0, total - used))}
+        </span>
+        <span className="text-sm text-muted-foreground">disponíveis</span>
+      </p>
+      <div
+        role="progressbar"
+        aria-label="Tokens de IA usados"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.floor(percent)}
+        className="mt-3 h-2 overflow-hidden rounded-full bg-muted"
+      >
+        <div
+          className={cn("h-full rounded-full", low ? "bg-warning" : PLAN_STYLE[planKey].bar)}
+          style={{ width: `${percent}%` }}
+        />
+      </div>
+      <div className="mt-2 flex justify-between gap-4 text-xs tabular-nums text-muted-foreground">
+        <span>
+          {formatTokens(used)} usados ({percentLabel})
+        </span>
+        <span>Total: {formatTokenTotal(total)}</span>
+      </div>
     </div>
   );
 }
