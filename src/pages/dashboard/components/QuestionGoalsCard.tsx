@@ -318,8 +318,8 @@ function GoalSection({
         <div className="flex items-center gap-3">
           <span
             className={cn(
-              "flex size-9 shrink-0 items-center justify-center rounded-lg transition-colors",
-              enabled ? TONES[tone].tile : "bg-muted text-muted-foreground",
+              "flex size-9 shrink-0 items-center justify-center rounded-lg",
+              TONES[tone].tile,
             )}
           >
             <Icon className="size-4" />

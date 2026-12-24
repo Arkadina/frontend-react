@@ -5,16 +5,16 @@ import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from "@/c
 import { SIDEBAR_BUTTON_CLASS, SIDEBAR_TEXT_CLASS } from "@/layouts/app/sidebarStyles";
 import { cn } from "@/lib/utils";
 
+/** Um item leva a uma página (`url`) ou executa uma ação (`onClick`, ex.: abrir o dialog de planos). */
 export type NavItem = {
   title: string;
   icon: LucideIcon;
-  url: string;
-};
-
-export type NavGroup = {
-  label?: string;
-  items: NavItem[];
-};
+  /** Contador ao lado do nome; com 0 não aparece. Recolhido, vira um ponto no ícone. */
+  badge?: { count: number; label: string };
+} & (
+  | { url: string; onClick?: never }
+  | { url?: never; onClick: () => void }
+);
 
 /** "/questoes" fica ativo também em "/questoes/123"; o início só na própria página. */
 function isRouteActive(pathname: string, url: string) {
@@ -22,53 +22,64 @@ function isRouteActive(pathname: string, url: string) {
 }
 
 const ACTIVE_CLASS =
-  "data-active:bg-primary data-active:text-primary-foreground data-active:shadow-sm data-active:hover:bg-primary data-active:hover:text-primary-foreground";
+  "data-active:bg-primary/15 data-active:font-semibold data-active:text-primary-soft-foreground data-active:hover:bg-primary/15 data-active:hover:text-primary-soft-foreground dark:data-active:bg-primary/30 dark:data-active:hover:bg-primary/30";
 
-/** Recolhido, o nome do grupo dá lugar a um traço da mesma altura, para os itens não mudarem de posição. */
-function GroupLabel({ children }: { children: string }) {
-  return (
-    <div className="relative mt-3 flex h-8 items-center px-[11px]">
-      <h2 className={cn("text-xs font-medium text-muted-foreground", SIDEBAR_TEXT_CLASS)}>{children}</h2>
-      <span
-        aria-hidden
-        className="absolute left-2.5 h-px w-5 bg-sidebar-border opacity-0 transition-opacity duration-200 group-data-[collapsible=icon]:opacity-100"
-      />
-    </div>
-  );
-}
-
-export function NavMain({ groups }: { groups: NavGroup[] }) {
+/** Os grupos se separam só por um respiro, sem título nem traço. */
+export function NavMain({ groups }: { groups: NavItem[][] }) {
   const { pathname } = useLocation();
   const { setOpenMobile } = useSidebar();
 
   return (
-    <nav aria-label="Menu principal">
-      {groups.map(({ label, items }) => (
-        <div key={label ?? items[0].url}>
-          {label && <GroupLabel>{label}</GroupLabel>}
+    <nav aria-label="Menu principal" className="flex flex-col gap-4">
+      {groups.map((items) => (
+        <SidebarMenu key={items[0].title} className="gap-1.5">
+          {items.map(({ title, url, icon: Icon, badge, onClick }) => {
+            const isActive = url !== undefined && isRouteActive(pathname, url);
 
-          <SidebarMenu className="gap-1">
-            {items.map(({ title, url, icon: Icon }) => {
-              const isActive = isRouteActive(pathname, url);
-
-              return (
-                <SidebarMenuItem key={url}>
-                  <SidebarMenuButton
-                    tooltip={title}
-                    isActive={isActive}
-                    className={cn(SIDEBAR_BUTTON_CLASS, ACTIVE_CLASS)}
-                    onClick={() => setOpenMobile(false)}
-                    render={<Link to={url} aria-current={isActive ? "page" : undefined} />}
-                  >
-                    <Icon strokeWidth={1.75} />
-                    <span className={SIDEBAR_TEXT_CLASS}>{title}</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              );
-            })}
-          </SidebarMenu>
-        </div>
+            return (
+              <SidebarMenuItem key={title}>
+                <SidebarMenuButton
+                  tooltip={badge?.count ? `${title}: ${badge.count} ${badge.label}` : title}
+                  isActive={isActive}
+                  className={cn("relative", SIDEBAR_BUTTON_CLASS, ACTIVE_CLASS)}
+                  onClick={() => {
+                    setOpenMobile(false);
+                    onClick?.();
+                  }}
+                  render={
+                    url !== undefined ? <Link to={url} aria-current={isActive ? "page" : undefined} /> : undefined
+                  }
+                >
+                  <Icon strokeWidth={1.75} />
+                  <span className={cn("min-w-0 flex-1 truncate", SIDEBAR_TEXT_CLASS)}>{title}</span>
+                  {!!badge?.count && <NavBadge {...badge} isActive={isActive} />}
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            );
+          })}
+        </SidebarMenu>
       ))}
     </nav>
+  );
+}
+
+function NavBadge({ count, label, isActive }: { count: number; label: string; isActive: boolean }) {
+  return (
+    <>
+      <span
+        className={cn(
+          "min-w-5 rounded-full px-1.5 text-center text-xs leading-5 font-semibold tabular-nums",
+          isActive ? "bg-primary text-primary-foreground" : "bg-primary-soft text-primary-soft-foreground",
+          SIDEBAR_TEXT_CLASS,
+        )}
+      >
+        {count}
+        <span className="sr-only"> {label}</span>
+      </span>
+      <span
+        aria-hidden
+        className="absolute top-1.5 left-7 size-2 rounded-full bg-primary opacity-0 ring-2 ring-sidebar transition-opacity duration-200 group-data-[collapsible=icon]:opacity-100"
+      />
+    </>
   );
 }

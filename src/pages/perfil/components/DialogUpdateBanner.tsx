@@ -64,8 +64,12 @@ export default function DialogUpdateBanner() {
     >
       <DialogTrigger
         render={
-          <Button size="sm" variant="outline" className="bg-background dark:bg-background">
-            <Camera className="size-4" />
+          <Button
+          size="sm"
+          variant="secondary"
+          className="bg-background/10 hover:bg-background/40 text-white border-0 backdrop-blur-sm shadow-sm"
+        >
+          <Camera className="h-4 w-4 mr-2" />
             Editar capa
           </Button>
         }

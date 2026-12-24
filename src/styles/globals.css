@@ -28,6 +28,7 @@
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
+  --color-sidebar-brand: var(--sidebar-brand);
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
@@ -66,7 +67,7 @@
    * ───────────────────────────────────────────────────────────────────── */
 
   /* Superfícies */
-  --canvas: oklch(0.99 0 0); /* branco levemente acinzentado: fundo das páginas */
+  --canvas: #fafbfd; /* cinza bem claro, levemente azulado: fundo das páginas */
   --background: oklch(1 0 0); /* branco: campos e cabeçalhos */
   --foreground: oklch(0.208 0.042 265.755); /* slate-900 */
   --surface: oklch(0.968 0.007 247.896); /* slate-100: faixas e áreas de filtro */
@@ -111,7 +112,8 @@
 
   --radius: 0.625rem; /* 10px → rounded-lg */
 
-  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar: oklch(1 0 0);
+  --sidebar-brand: #1d4ed8; /* blue-700: topo do menu, atrás do logotipo branco (vale nos dois temas) */
   --sidebar-foreground: oklch(0.208 0.042 265.755);
   --sidebar-primary: oklch(0.546 0.245 262.881);
   --sidebar-primary-foreground: oklch(1 0 0);

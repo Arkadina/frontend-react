@@ -63,24 +63,20 @@ export default function DialogUpdateAvatar() {
         if (!open) clearAvatar();
       }}
     >
-      <DialogTrigger
-        render={
-          <button
-            type="button"
-            aria-label="Alterar foto de perfil"
-            className="group/avatar relative size-24 shrink-0 self-start rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:size-32"
-          />
-        }
-      >
-        <Avatar className="size-full border-4 border-background bg-background after:hidden">
-          <AvatarImage src={user?.avatar_url ?? ""} className="object-cover" />
-          <AvatarFallback className="bg-muted text-3xl font-semibold text-muted-foreground">
-            {user?.username?.charAt(0).toUpperCase() ?? ""}
-          </AvatarFallback>
-        </Avatar>
-        <span className="absolute bottom-1 right-1 grid size-8 place-items-center rounded-full border border-border bg-background text-muted-foreground transition-colors group-hover/avatar:text-foreground">
-          <Camera className="size-4" />
-        </span>
+      <DialogTrigger>
+        <div className="relative group cursor-pointer">
+          <Avatar className="h-32 w-32 sm:h-40 sm:w-40 border-4 border-background rounded-full bg-background">
+            <AvatarImage src={user?.avatar_url ?? ""} className="object-cover" />
+            <AvatarFallback className="text-4xl bg-muted font-bold text-muted-foreground">
+              {user?.username?.charAt(0).toUpperCase() ?? ""}
+            </AvatarFallback>
+          </Avatar>
+
+          {/* Hover Overlay */}
+          <div className="absolute inset-0 rounded-full bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+            <Camera className="h-8 w-8 text-white" />
+          </div>
+        </div>
       </DialogTrigger>
 
       <DialogContent className="sm:max-w-md">

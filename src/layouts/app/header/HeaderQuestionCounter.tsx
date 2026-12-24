@@ -1,6 +1,6 @@
 import { usePlansDialog } from "@/stores/plansDialog";
 import { Link } from "react-router-dom";
-import { ArrowRight, CalendarDays, ListChecks, Lock, Sun, Target, Zap, type LucideIcon } from "lucide-react";
+import { ArrowRight, CalendarDays, Lock, Puzzle, Sun, Target, Zap, type LucideIcon } from "lucide-react";
 
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
@@ -70,7 +70,7 @@ export default function HeaderQuestionCounter() {
               limitReached ? "border-warning/40 text-warning-strong" : "border-border/70",
             )}
           >
-            {limitReached ? <Lock className="size-4" /> : <ListChecks className="size-4 text-primary" />}
+            {limitReached ? <Lock className="size-4" /> : <Puzzle className="size-4 text-primary" />}
             {used}
             {target != null && <span className="font-normal text-muted-foreground">/{target}</span>}
           </button>
@@ -80,7 +80,7 @@ export default function HeaderQuestionCounter() {
       <PopoverContent align="end" sideOffset={8} className="w-80 rounded-xl p-0">
         <div className="flex items-center gap-3 p-4">
           <span className="flex size-10 items-center justify-center rounded-xl bg-primary-soft text-primary-soft-foreground">
-            <Target className="size-5" />
+            <Puzzle className="size-5" />
           </span>
           <div>
             <p className="text-sm font-semibold">Suas questões</p>
