@@ -98,11 +98,25 @@ export function usePlanStatus(plan: PlanType, enabled: boolean) {
   });
 }
 
+/** "1 de jan." */
+const formatShortDay = (iso: string) =>
+  new Date(iso).toLocaleDateString("pt-BR", { day: "numeric", month: "short" });
+
+function usageHint(used: number, limit: number | null | undefined, resetsAt: string | null | undefined) {
+  if (limit == null) return "Sem limite";
+  if (used < limit) return limit - used === 1 ? "Resta 1" : `Restam ${limit - used}`;
+  if (resetsAt) return `Renova em ${formatShortDay(resetsAt)}`;
+  // Acontece quando a pessoa volta para um plano menor.
+  return used > limit ? `${used - limit} acima do limite` : "Limite atingido";
+}
+
+/** Uso de um recurso contra o limite do plano. */
 export function UsageTile({
   icon: Icon,
   label,
-  used,
+  used = 0,
   limit,
+  resetsAt,
   loading,
   bar,
 }: {
@@ -110,31 +124,38 @@ export function UsageTile({
   label: string;
   used: number | undefined;
   limit: number | null | undefined;
+  /** Quando o limite renova. Sem data, ele não renova sozinho. */
+  resetsAt?: string | null;
   loading: boolean;
   bar: string;
 }) {
-  const full = limit != null && (used ?? 0) >= limit;
+  const full = limit != null && used >= limit;
   return (
-    <div className="rounded-xl bg-muted/50 p-2.5">
+    <div className="min-w-0 rounded-xl bg-muted/50 p-3">
       <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-        <Icon className="size-3" />
-        {label}
+        <Icon className={cn("size-3.5 shrink-0", full ? "text-warning-strong" : "text-primary")} />
+        <span className="truncate">{label}</span>
       </p>
       {loading ? (
-        <div className="mt-1.5 h-4 w-12 animate-pulse rounded bg-muted" />
+        <div className="mt-2 h-[58px] animate-pulse rounded-md bg-muted" />
       ) : (
-        <p className={cn("mt-1 text-sm font-semibold tabular-nums", full && "text-warning-strong")}>
-          {used ?? 0}
-          <span className="font-normal text-muted-foreground">{limit == null ? " · sem limite" : ` / ${limit}`}</span>
-        </p>
-      )}
-      {limit != null && !loading && (
-        <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-muted">
-          <div
-            className={cn("h-full rounded-full", full ? "bg-warning" : bar)}
-            style={{ width: `${Math.min(100, ((used ?? 0) / Math.max(1, limit)) * 100)}%` }}
-          />
-        </div>
+        <>
+          <p className="mt-1.5 text-xl font-semibold leading-7 tabular-nums">
+            {used}
+            {limit != null && <span className="text-xs font-normal text-muted-foreground"> de {limit}</span>}
+          </p>
+          <div className={cn("mt-1.5 h-1.5 overflow-hidden rounded-full", limit != null && "bg-border")}>
+            {limit != null && (
+              <div
+                className={cn("h-full rounded-full", full ? "bg-warning" : bar)}
+                style={{ width: `${Math.min(100, (used / Math.max(1, limit)) * 100)}%` }}
+              />
+            )}
+          </div>
+          <p className={cn("mt-1.5 truncate text-xs", full ? "text-warning-strong" : "text-muted-foreground")}>
+            {usageHint(used, limit, resetsAt)}
+          </p>
+        </>
       )}
     </div>
   );
@@ -264,9 +285,10 @@ export default function UserPlanBadge({
             />
             <UsageTile
               icon={Trophy}
-              label="Simulados no mês"
+              label="Simulados/mês"
               used={planUsage?.examsThisMonth}
               limit={planUsage?.monthlyExams}
+              resetsAt={planUsage?.examsResetAt}
               loading={planUsageLoading}
               bar={style.bar}
             />

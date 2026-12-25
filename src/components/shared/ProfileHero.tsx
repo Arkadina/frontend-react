@@ -21,7 +21,12 @@ export default function ProfileHero({ metrics, actions }: ProfileHeroProps) {
   return (
     <section className="border-b border-border bg-background">
       <div className="group relative h-48 overflow-hidden bg-primary-soft sm:h-64">
-        {user?.banner_url && <img src={user.banner_url} alt="" className="size-full object-cover" />}
+        {user?.banner_url ? (
+          <img src={user.banner_url} alt="" className="size-full object-cover" />
+        ) : (
+          <div className="size-full bg-[radial-gradient(circle_at_15%_20%,color-mix(in_oklab,var(--primary)_70%,transparent),transparent_45%),linear-gradient(115deg,#17181c,#34384a_52%,#f97358)]" />
+        )}
+
         <div className="absolute right-4 top-4 transition-opacity focus-within:opacity-100 md:opacity-0 md:group-hover:opacity-100">
           <DialogUpdateBanner />
         </div>

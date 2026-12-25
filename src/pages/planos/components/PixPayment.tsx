@@ -163,7 +163,9 @@ export function PixPayment({ pix, setStep, setPaymentData }: PixPaymentProps) {
 
               <div className="flex items-center justify-between text-sm pt-2.5 border-t border-border/40">
                 <span className="text-muted-foreground">Valor</span>
-                <span className="text-xl font-semibold text-success">R$ {pix.amount}</span>
+                <span className="text-xl font-semibold text-success">
+                  {pix.amount.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}
+                </span>
               </div>
             </div>
 

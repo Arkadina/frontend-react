@@ -1,15 +1,17 @@
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { AlertTriangle, EyeOff, FileStack, FolderTree, Layers, Loader2, Plus, ShieldAlert } from "lucide-react";
+import { AlertTriangle, EyeOff, FileStack, FolderTree, Layers, Loader2, Plus, TicketPercent } from "lucide-react";
 
 import PageHeader from "@/components/shared/PageHeader";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { Button } from "@/components/ui/button";
 import { useUserStore } from "@/providers/UserStoreProvider";
 import { cn } from "@/lib/utils";
+import { Link } from "react-router-dom";
 
 import { adminKeys, fetchCatalog } from "@/pages/admin/lib/api";
 import type { ExamRow, Selection } from "@/pages/admin/lib/types";
+import { AdminOnly } from "@/pages/admin/components/AdminOnly";
 import { CatalogTree } from "@/pages/admin/components/CatalogTree";
 import { ExamEditor } from "@/pages/admin/components/ExamEditor";
 import { SeriesEditor } from "@/pages/admin/components/SeriesEditor";
@@ -60,25 +62,7 @@ export default function AdminPage() {
     };
   }, [catalog]);
 
-  if (!user) {
-    return (
-      <div className="flex min-h-[60dvh] items-center justify-center">
-        <Loader2 className="size-5 animate-spin text-muted-foreground" />
-      </div>
-    );
-  }
-
-  if (!isAdmin) {
-    return (
-      <div className="mx-auto flex w-full max-w-4xl flex-col items-center justify-center px-6 py-16 text-center">
-        <div className="mb-4 flex size-14 items-center justify-center rounded-xl bg-muted text-muted-foreground">
-          <ShieldAlert className="size-7" />
-        </div>
-        <h1 className="text-2xl font-semibold text-foreground">Acesso restrito</h1>
-        <p className="mt-2 max-w-xl text-sm text-muted-foreground">Esta área é exclusiva para administradores.</p>
-      </div>
-    );
-  }
+  if (!isAdmin) return <AdminOnly />;
 
   const selectedSeries =
     selection?.kind === "series" ? (catalog?.series.find((item) => item.id === selection.id) ?? null) : null;
@@ -94,6 +78,10 @@ export default function AdminPage() {
         description="Uma série é o simulado que o aluno vê. Cada prova é uma opção dela, com as próprias questões."
         actions={
           <>
+            <Button variant="ghost" className="h-10 px-4" nativeButton={false} render={<Link to="/admin/cupons" />}>
+              <TicketPercent className="size-4" />
+              Cupons
+            </Button>
             <Button
               variant="outline"
               className="h-10 px-4"

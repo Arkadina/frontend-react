@@ -182,11 +182,14 @@ function CommentItem({
 
   return (
     <div className="group flex gap-3">
-      <UserProfilePopover userId={comment.user_id}>
-        <span className="block transition-opacity hover:opacity-80">
-          <UserAvatar url={comment.avatar_url} name={comment.username} className={isReply ? "size-7" : undefined} />
-        </span>
-      </UserProfilePopover>
+      {/* Sem o self-start, o botão estica até a altura do comentário e o card abre longe do avatar. */}
+      <div className="flex shrink-0 self-start">
+        <UserProfilePopover userId={comment.user_id}>
+          <span className="block transition-opacity hover:opacity-80">
+            <UserAvatar url={comment.avatar_url} name={comment.username} className={isReply ? "size-7" : undefined} />
+          </span>
+        </UserProfilePopover>
+      </div>
 
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">

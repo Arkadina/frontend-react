@@ -306,6 +306,7 @@ function OverviewTab({ planKey, onSeePlans }: { planKey: PlanKey; onSeePlans: ()
           label="Simulados no mês"
           used={usage?.examsThisMonth}
           limit={usage?.monthlyExams}
+          resetsAt={usage?.examsResetAt}
           loading={usageLoading}
           bar={style.bar}
         />

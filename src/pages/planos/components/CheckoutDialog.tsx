@@ -1,14 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
-import { Check, CreditCard, Loader2, QrCode, ShieldCheck, Sparkles } from "lucide-react";
+import { Check, Loader2, QrCode, ShieldCheck, Sparkles } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { toast } from "sonner";
 
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 import { createClient } from "@/utils/supabase/client";
 import { PixPayment } from "@/pages/planos/components/PixPayment";
 import { PaymentSuccess } from "@/pages/planos/components/PaymentSuccess";
+import CouponField, { type AppliedCoupon } from "@/pages/planos/components/CouponField";
+import { functionErrorBody } from "@/utils/supabase/functionError";
 
 import { cn } from "@/lib/utils";
 import { USER_PLANS } from "@/layouts/app/header/UserPlanBadge";
@@ -24,35 +28,7 @@ interface CheckoutDialogProps {
   billing: BillingType;
 }
 
-type PaymentMethodId = "pix" | "card";
-
-type PaymentMethod = {
-  id: PaymentMethodId;
-  title: string;
-  description: string;
-  icon: React.ComponentType<{
-    className?: string;
-    strokeWidth?: number;
-  }>;
-  isAvailable: boolean;
-};
-
-const paymentMethods: PaymentMethod[] = [
-  {
-    id: "pix",
-    title: "Pix",
-    description: "Aprovação imediata",
-    icon: QrCode,
-    isAvailable: true,
-  },
-  {
-    id: "card",
-    title: "Cartão",
-    description: "Em breve",
-    icon: CreditCard,
-    isAvailable: false,
-  },
-];
+const PIX_STEPS = ["Gere o código Pix", "Pague no app do seu banco", "Seu acesso é liberado na hora"];
 
 type Customer = {
   name: string;
@@ -74,18 +50,21 @@ type PaymentData = {
   amount: number;
   plan: "premium" | "complete";
   method: string;
-  paidAt: string;
-  expiresAt: string;
+  paidAt: string | null;
+  expiresAt: string | null;
 };
+
+const parsePrice = (price: string) => Number(price.replace(/[^\d,]/g, "").replace(",", "."));
+const roundCents = (value: number) => Math.round(value * 100) / 100;
 
 export default function CheckoutDialog({ open, onOpenChange, plan, billing }: CheckoutDialogProps) {
   const user = useUserStore((state) => state.user);
 
-  const [method, setMethod] = useState<PaymentMethodId>("pix");
   const [step, setStep] = useState<CheckoutStep>("checkout");
   const [pixData, setPixData] = useState<PixData | null>(null);
   const [paymentData, setPaymentData] = useState<PaymentData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [coupon, setCoupon] = useState<AppliedCoupon | null>(null);
 
   const [customer, setCustomer] = useState<Customer>({
     name: "",
@@ -112,7 +91,7 @@ export default function CheckoutDialog({ open, onOpenChange, plan, billing }: Ch
       setPixData(null);
       setPaymentData(null);
       setIsLoading(false);
-      setMethod("pix");
+      setCoupon(null);
 
       setCustomer((prev) => ({
         name: "",
@@ -125,41 +104,22 @@ export default function CheckoutDialog({ open, onOpenChange, plan, billing }: Ch
   }, [open, user?.email]);
 
   const summary = useMemo(() => {
-    if (billing === "monthly") {
-      const planData = plans.monthly[plan];
-      const total = parsePrice(planData.price);
+    // Mesma conta do backend (preço por mês x meses): o total daqui é o valor do Pix.
+    const { price, months } = plans[billing][plan];
+    const total = roundCents(parsePrice(price) * months);
+    const subtotal = roundCents(parsePrice(plans.monthly[plan].price) * months);
+    const discount = roundCents(subtotal - total);
 
-      return {
-        subtotal: total,
-        discount: 0,
-        total,
-        hasDiscount: false,
-      };
-    }
-
-    const planData = plans[billing][plan];
-
-    const subtotal = parsePrice(planData.full_price);
-
-    const discount = (subtotal * planData.discountPorcentage) / 100;
-
-    return {
-      subtotal,
-      discount,
-      total: subtotal - discount,
-      hasDiscount: discount > 0,
-    };
+    return { subtotal, discount, total, hasDiscount: discount > 0 };
   }, [billing, plan]);
+
+  const total = coupon?.total ?? summary.total;
 
   if (!plan || !summary) {
     return null;
   }
 
   const PlanIcon = USER_PLANS[plan].icon;
-
-  function parsePrice(price: string): number {
-    return Number(price.replace(/[^\d,]/g, "").replace(",", "."));
-  }
 
   function formatPrice(value: number): string {
     return value.toLocaleString("pt-BR", {
@@ -250,10 +210,18 @@ export default function CheckoutDialog({ open, onOpenChange, plan, billing }: Ch
           name,
           email,
           cpf,
+          ...(coupon ? { coupon: coupon.code } : {}),
         },
       });
 
       if (error) {
+        const body = await functionErrorBody(error);
+        // O cupom pode ter esgotado ou vencido depois da prévia: volta ao preço cheio e avisa.
+        if (body?.code === "coupon_invalid") {
+          setCoupon(null);
+          toast.error(body.error ?? "Cupom inválido.", { description: "O total voltou ao valor sem cupom." });
+          return;
+        }
         throw error;
       }
 
@@ -266,7 +234,7 @@ export default function CheckoutDialog({ open, onOpenChange, plan, billing }: Ch
         qr_code: data.qr_code,
         qr_code_base64: data.qr_code_base64,
         expires_at: data.date_of_expiration,
-        amount: Number(data.transaction_amount) || summary.total,
+        amount: Number(data.transaction_amount) || total,
         receiver_name: data.receiver_name,
         receiver_document: data.receiver_document,
       });
@@ -298,7 +266,7 @@ export default function CheckoutDialog({ open, onOpenChange, plan, billing }: Ch
           "dark/[0.06]",
           "",
           "dark/40",
-          step === "success" && "sm:max-w-md bg-transparent dark dark",
+          step === "success" && "sm:max-w-md",
         )}
       >
         <AnimatePresence mode="wait">
@@ -369,144 +337,80 @@ export default function CheckoutDialog({ open, onOpenChange, plan, billing }: Ch
                   </div>
                 </DialogHeader>
 
-                <div className="mt-8 space-y-8">
-                  {/* PAYMENT METHOD */}
-                  <section>
-                    <div className="mb-3.5">
-                      <h3 className="text-sm font-semibold text-foreground">Forma de pagamento</h3>
-                      <p className="mt-0.5 text-xs text-muted-foreground">Escolha como deseja pagar sua assinatura.</p>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3">
-                      {paymentMethods.map((item) => {
-                        const MethodIcon = item.icon;
-                        const selected = method === item.id;
-
-                        return (
-                          <button
-                            key={item.id}
-                            type="button"
-                            disabled={!item.isAvailable}
-                            onClick={() => {
-                              if (item.isAvailable) {
-                                setMethod(item.id);
-                              }
-                            }}
-                            className={cn(
-                              "group relative flex min-h-[112px] flex-col items-start justify-between rounded-xl p-4 text-left transition-all",
-                              "ring-1",
-                              selected && item.isAvailable
-                                ? "bg-muted/50 ring-border"
-                                : "bg-card ring-border hover:bg-muted/50 dark:bg-transparent",
-                              !item.isAvailable && "cursor-not-allowed opacity-50",
-                            )}
-                          >
-                            <div className="flex w-full items-start justify-between">
-                              <div
-                                className={cn(
-                                  "flex h-9 w-9 items-center justify-center rounded-xl transition-colors",
-                                  selected && item.isAvailable
-                                    ? "bg-primary text-primary-foreground"
-                                    : "bg-muted text-muted-foreground",
-                                )}
-                              >
-                                <MethodIcon className="h-4 w-4" strokeWidth={item.id === "card" ? 1.7 : 2} />
-                              </div>
-
-                              {selected && item.isAvailable && (
-                                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                                  <Check className="h-3 w-3" />
-                                </span>
-                              )}
-
-                              {!item.isAvailable && (
-                                <span className="rounded-full bg-muted px-2 py-1 text-xs font-semibold text-muted-foreground">
-                                  Em breve
-                                </span>
-                              )}
-                            </div>
-
-                            <div>
-                              <p className="text-sm font-semibold text-foreground">{item.title}</p>
-                              <p className="mt-0.5 text-xs text-muted-foreground">{item.description}</p>
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </section>
-
+                <div className="mt-7 space-y-7">
                   {/* CUSTOMER */}
                   <section>
-                    <div className="mb-3.5">
-                      <h3 className="text-sm font-semibold text-foreground">Seus dados</h3>
-                      <p className="mt-0.5 text-xs text-muted-foreground">
-                        Usaremos essas informações para identificar o pagamento.
-                      </p>
-                    </div>
+                    <h3 className="text-sm font-semibold text-foreground">Seus dados</h3>
 
-                    <div className="space-y-3">
-                      <div>
-                        <label
-                          htmlFor="checkout-name"
-                          className="mb-1.5 block text-xs font-medium text-muted-foreground"
-                        >
-                          Nome completo
-                        </label>
-
-                        <input
+                    <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                      <CheckoutField id="checkout-name" label="Nome completo" className="sm:col-span-2">
+                        <Input
                           id="checkout-name"
-                          type="text"
                           autoComplete="name"
-                          placeholder="Digite seu nome completo"
+                          placeholder="Como está no seu documento"
                           value={customer.name}
                           onChange={(event) => updateCustomer("name", event.target.value)}
-                          className="h-11 w-full rounded-xl bg-muted/50 px-3.5 text-sm text-muted-foreground outline-none ring-1 ring-border transition-all placeholder:text-muted-foreground focus:bg-card focus:ring-border"
                         />
-                      </div>
+                      </CheckoutField>
 
-                      <div>
-                        <label
-                          htmlFor="checkout-email"
-                          className="mb-1.5 block text-xs font-medium text-muted-foreground"
-                        >
-                          E-mail
-                        </label>
-
-                        <input
-                          id="checkout-email"
-                          type="email"
-                          autoComplete="email"
-                          placeholder="seu@email.com"
-                          value={customer.email}
-                          disabled={!!user?.email}
-                          onChange={(event) => updateCustomer("email", event.target.value)}
-                          className="h-11 w-full rounded-xl bg-muted/50 px-3.5 text-sm text-muted-foreground outline-none ring-1 ring-border transition-all placeholder:text-muted-foreground focus:bg-card focus:ring-border"
-                        />
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="checkout-cpf"
-                          className="mb-1.5 block text-xs font-medium text-muted-foreground"
-                        >
-                          CPF
-                        </label>
-
-                        <input
+                      <CheckoutField id="checkout-cpf" label="CPF" hint="Exigido para emitir o Pix">
+                        <Input
                           id="checkout-cpf"
-                          type="text"
                           inputMode="numeric"
                           autoComplete="off"
                           placeholder="000.000.000-00"
+                          aria-describedby="checkout-cpf-hint"
                           value={customer.cpf}
                           onChange={(event) => updateCustomer("cpf", formatCPF(event.target.value))}
-                          className="h-11 w-full rounded-xl bg-muted/50 px-3.5 text-sm text-muted-foreground outline-none ring-1 ring-border transition-all placeholder:text-muted-foreground focus:bg-card focus:ring-border"
                         />
-                      </div>
+                      </CheckoutField>
+
+                      <CheckoutField id="checkout-email" label="E-mail" hint="O comprovante vai para cá">
+                        <Input
+                          id="checkout-email"
+                          type="email"
+                          autoComplete="email"
+                          placeholder="voce@exemplo.com"
+                          aria-describedby="checkout-email-hint"
+                          value={customer.email}
+                          // O e-mail da conta não muda aqui, mas continua legível e selecionável.
+                          readOnly={!!user?.email}
+                          onChange={(event) => updateCustomer("email", event.target.value)}
+                        />
+                      </CheckoutField>
                     </div>
                   </section>
+
+                  {/* PAYMENT METHOD */}
+                  <section>
+                    <h3 className="text-sm font-semibold text-foreground">Forma de pagamento</h3>
+
+                    <div className="mt-3 flex items-center gap-3 rounded-lg border border-primary bg-primary-soft p-3">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground">
+                        <QrCode className="size-5" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-semibold text-foreground">Pix</p>
+                        <p className="text-xs text-muted-foreground">Aprovação imediata</p>
+                      </div>
+                      <span className="mr-1 grid size-5 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
+                        <Check className="size-3" strokeWidth={3} aria-label="Selecionado" />
+                      </span>
+                    </div>
+                    <p className="mt-2 text-xs text-muted-foreground">Cartão de crédito em breve.</p>
+                  </section>
                 </div>
+
+                <ol className="mt-8 grid gap-3 border-t border-border pt-5 sm:grid-cols-3 sm:gap-4">
+                  {PIX_STEPS.map((label, index) => (
+                    <li key={label} className="flex items-start gap-2.5 text-xs leading-5 text-foreground">
+                      <span className="grid size-5 shrink-0 place-items-center rounded-full bg-primary/10 font-semibold tabular-nums text-primary-soft-foreground">
+                        {index + 1}
+                      </span>
+                      {label}
+                    </li>
+                  ))}
+                </ol>
               </div>
 
               {/* RIGHT */}
@@ -518,7 +422,7 @@ export default function CheckoutDialog({ open, onOpenChange, plan, billing }: Ch
                     <p className="mt-0.5 text-xs text-muted-foreground">Sua assinatura</p>
                   </div>
 
-                  <div className="flex items-center gap-1.5 rounded-full bg-success/10 px-2.5 py-1.5 text-xs font-semibold text-success">
+                  <div className="flex items-center gap-1.5 rounded-full bg-success/10 px-2.5 py-1.5 lg:mr-6 text-xs font-semibold text-success">
                     <ShieldCheck className="h-3.5 w-3.5" />
                     Seguro
                   </div>
@@ -554,6 +458,22 @@ export default function CheckoutDialog({ open, onOpenChange, plan, billing }: Ch
                       <span className="text-xs font-semibold text-success">-{formatPrice(summary.discount)}</span>
                     </div>
                   )}
+
+                  {coupon && (
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-medium text-success">Cupom</span>
+                      <span className="text-xs font-semibold text-success">-{formatPrice(coupon.discount)}</span>
+                    </div>
+                  )}
+                </div>
+
+                <div className="mt-5">
+                  <CouponField
+                    plan={`${plan}_${billing}`}
+                    coupon={coupon}
+                    onChange={setCoupon}
+                    disabled={isLoading}
+                  />
                 </div>
 
                 <div className="my-5 h-px bg-border" />
@@ -565,14 +485,14 @@ export default function CheckoutDialog({ open, onOpenChange, plan, billing }: Ch
                     <p className="mt-0.5 text-xs text-muted-foreground">Pagamento único</p>
                   </div>
 
-                  <p className="text-2xl font-semibold tracking-tight text-foreground">{formatPrice(summary.total)}</p>
+                  <p className="text-2xl font-semibold tracking-tight text-foreground">{formatPrice(total)}</p>
                 </div>
 
                 <div className="mt-auto pt-8">
                   <Button
                     type="button"
                     onClick={handlePIXPayment}
-                    disabled={isLoading || method !== "pix"}
+                    disabled={isLoading}
                     className="h-12 w-full rounded-xl bg-primary text-sm font-semibold text-primary-foreground transition-all hover:bg-primary/90 disabled:pointer-events-none disabled:opacity-50"
                   >
                     {isLoading ? (
@@ -602,5 +522,33 @@ export default function CheckoutDialog({ open, onOpenChange, plan, billing }: Ch
         </AnimatePresence>
       </DialogContent>
     </Dialog>
+  );
+}
+
+function CheckoutField({
+  id,
+  label,
+  hint,
+  className,
+  children,
+}: {
+  id: string;
+  label: string;
+  hint?: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className={className}>
+      <Label htmlFor={id} className="mb-1.5 text-xs font-medium text-muted-foreground">
+        {label}
+      </Label>
+      {children}
+      {hint && (
+        <p id={`${id}-hint`} className="mt-1.5 text-xs text-muted-foreground">
+          {hint}
+        </p>
+      )}
+    </div>
   );
 }

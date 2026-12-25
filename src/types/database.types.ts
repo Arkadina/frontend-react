@@ -86,6 +86,49 @@ export type Database = {
         };
         Relationships: [];
       };
+      coupons: {
+        Row: {
+          code: string;
+          created_at: string;
+          discount_type: string;
+          discount_value: number;
+          expires_at: string | null;
+          id: string;
+          is_active: boolean;
+          max_per_user: number;
+          max_redemptions: number | null;
+          plans: string[] | null;
+          starts_at: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          code: string;
+          created_at?: string;
+          discount_type?: string;
+          discount_value: number;
+          expires_at?: string | null;
+          id?: string;
+          is_active?: boolean;
+          max_per_user?: number;
+          max_redemptions?: number | null;
+          plans?: string[] | null;
+          starts_at?: string | null;
+        };
+        Update: {
+          code?: string;
+          created_at?: string;
+          discount_type?: string;
+          discount_value?: number;
+          expires_at?: string | null;
+          id?: string;
+          is_active?: boolean;
+          max_per_user?: number;
+          max_redemptions?: number | null;
+          plans?: string[] | null;
+          starts_at?: string | null;
+        };
+        Relationships: [];
+      };
       essays: {
         Row: {
           criteria: Json | null;
@@ -1516,6 +1559,31 @@ export type Database = {
       };
     };
     Functions: {
+      admin_coupon_redemptions: {
+        Args: { p_coupon_id: string };
+        Returns: {
+          avatar_url: string | null;
+          created_at: string;
+          discount_amount: number;
+          email: string | null;
+          final_amount: number;
+          id: string;
+          plan: string;
+          status: string;
+          user_id: string | null;
+          username: string | null;
+        }[];
+      };
+      admin_coupon_stats: {
+        Args: never;
+        Returns: {
+          coupon_id: string;
+          discount_total: number;
+          pending: number;
+          revenue_total: number;
+          used: number;
+        }[];
+      };
       ai_chat_consume: {
         Args: { p_tokens: number; p_user_id: string };
         Returns: number;
