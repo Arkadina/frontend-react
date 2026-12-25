@@ -1,4 +1,4 @@
-import { BookOpen, Folder, House, LayoutDashboard, Package2, PencilLine, TrendingUp } from "lucide-react";
+import { BookOpen, Folder, House, LayoutDashboard, Package2, PencilLine, TrendingUp, Trophy } from "lucide-react";
 
 import { Sidebar, SidebarContent } from "@/components/ui/sidebar";
 import AppSidebarFooter from "@/layouts/app/AppSidebarFooter";
@@ -21,6 +21,7 @@ const studyItems = (listsInProgress: number): NavItem[] => [
   { title: "Simulados", url: "/simulados", icon: BookOpen },
   { title: "Redações", url: "/redacoes", icon: PencilLine },
   { title: "Meu desempenho", url: "/estatisticas", icon: TrendingUp },
+  { title: "Ranking", url: "/ranking", icon: Trophy },
 ];
 
 export function AppSidebar() {

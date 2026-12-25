@@ -1,5 +1,9 @@
 import { useState } from "react";
+import LevelBadge from "@/components/shared/LevelBadge";
+import { useXp } from "@/hooks/user/useXp";
 import { useUserStore } from "@/providers/UserStoreProvider";
+import { levelRing } from "@/utils/levels";
+import { levelFor } from "@/utils/xp";
 import { toast } from "sonner";
 import { uploadProfileImage } from "@/pages/perfil/components/uploadProfileImage";
 import { useFilePicker } from "use-file-picker";
@@ -21,6 +25,8 @@ export default function DialogUpdateAvatar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const user = useUserStore((state) => state.user);
+  const xp = useXp();
+  const level = xp && levelFor(xp.total);
   const setUserAvatarURL = useUserStore((state) => state.setUserAvatarURL);
 
   const {
@@ -65,7 +71,11 @@ export default function DialogUpdateAvatar() {
     >
       <DialogTrigger>
         <div className="relative group cursor-pointer">
-          <Avatar className="h-32 w-32 sm:h-40 sm:w-40 border-4 border-background rounded-full bg-background">
+          <Avatar
+            className="h-32 w-32 sm:h-40 sm:w-40 border-4 border-background rounded-full bg-background"
+            // A borda do avatar já faz o respiro.
+            style={level ? levelRing(level, 5, 0) : undefined}
+          >
             <AvatarImage src={user?.avatar_url ?? ""} className="object-cover" />
             <AvatarFallback className="text-4xl bg-muted font-bold text-muted-foreground">
               {user?.username?.charAt(0).toUpperCase() ?? ""}
@@ -76,6 +86,9 @@ export default function DialogUpdateAvatar() {
           <div className="absolute inset-0 rounded-full bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
             <Camera className="h-8 w-8 text-white" />
           </div>
+          {level && (
+            <LevelBadge level={level} simple className="absolute right-0 bottom-0 size-9 sm:size-11" />
+          )}
         </div>
       </DialogTrigger>
 

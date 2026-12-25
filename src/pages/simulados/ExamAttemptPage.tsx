@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { usePageTitle } from "@/hooks/usePageTitle";
+import { useRefreshXp } from "@/hooks/user/useXp";
 import { useUserStore } from "@/providers/UserStoreProvider";
 import type { Question } from "@/types";
 import { type ExamAttemptExtendedType, ExamAttemptTypeStatus } from "@/types/exam";
@@ -36,6 +37,7 @@ function ExamAttemptPage() {
   const [answersLoaded, setAnswersLoaded] = useState(false);
   const questionRef = useRef<HTMLDivElement>(null);
   const supabase = createClient();
+  const refreshXp = useRefreshXp();
   const navigate = useNavigate();
 
   // Chaves do localStorage
@@ -354,6 +356,7 @@ function ExamAttemptPage() {
     }
 
     toast.success("Simulado finalizado com sucesso!");
+    refreshXp();
     navigate(`/simulados/${id}/${attemptId}/resultado`);
   }
 

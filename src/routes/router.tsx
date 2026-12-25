@@ -74,6 +74,9 @@ export const router = createBrowserRouter([
                   { path: "/ranking", ...page(() => import("@/pages/ranking/RankingPage")) },
                   { path: "/admin", ...page(() => import("@/pages/admin/AdminPage")) },
                   { path: "/admin/cupons", ...page(() => import("@/pages/admin/CouponsPage")) },
+                  ...(import.meta.env.DEV
+                    ? [{ path: "/dev/niveis", ...page(() => import("@/pages/dev/LevelsPreviewPage")) }]
+                    : []),
                 ],
               },
             ],

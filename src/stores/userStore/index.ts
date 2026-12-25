@@ -18,7 +18,6 @@ export const createUserStore = (initState: UserState = defaultInitState) => {
           created_at: user.created_at,
           id: user.id,
           is_email_verified: user.is_email_verified,
-          points: user.points,
           username: user.username,
           provider: user.provider,
           is_verified: user.is_verified,

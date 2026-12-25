@@ -9,7 +9,9 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import Pagination from "@/components/shared/Pagination";
 import PopoverDeleteList from "@/components/shared/PopoverDeleteList";
+import RankMedal from "@/components/shared/RankMedal";
 import UserProfilePopover from "@/components/shared/UserProfilePopover";
+import { useRefreshXp } from "@/hooks/user/useXp";
 import { cn } from "@/lib/utils";
 import { useUserStore } from "@/providers/UserStoreProvider";
 import { createClient } from "@/utils/supabase/client";
@@ -198,6 +200,7 @@ function CommentItem({
               {name}
             </span>
           </UserProfilePopover>
+          <RankMedal userId={comment.user_id} className="size-4.5" />
           {isOwn && (
             <span className="rounded-full bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground">Você</span>
           )}
@@ -291,6 +294,7 @@ function CommentsSkeleton() {
 function QuestionComments({ questionId }: { questionId: number }) {
   const user = useUserStore((state) => state.user);
   const supabase = useMemo(() => createClient(), []);
+  const refreshXp = useRefreshXp();
 
   const [commentText, setCommentText] = useState("");
   const [replyText, setReplyText] = useState("");
@@ -483,6 +487,8 @@ function QuestionComments({ questionId }: { questionId: number }) {
       toast.error("Não foi possível enviar seu comentário.");
       return;
     }
+
+    refreshXp();
 
     const newComment: QuestionCommentType = {
       ...comment,

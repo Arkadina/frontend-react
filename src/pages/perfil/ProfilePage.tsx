@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Award, List, Loader2, Pencil } from "lucide-react";
 
 import EmptyBlock from "@/pages/perfil/components/EmptyBlock";
@@ -8,15 +8,25 @@ import { Button } from "@/components/ui/button";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { useProfileMetrics } from "@/hooks/user/useProfileMetrics";
 import DialogUpdatePerfil from "@/pages/perfil/components/DialogUpdatePerfil";
+import XpTab from "@/pages/perfil/components/XpTab";
 import { useUserStore } from "@/providers/UserStoreProvider";
 
-type Tab = "overview" | "lists" | "achievements";
+const TABS = [
+  { value: "overview", label: "Visão geral" },
+  { value: "xp", label: "XP" },
+  { value: "lists", label: "Listas" },
+  { value: "achievements", label: "Conquistas" },
+] as const;
+type Tab = (typeof TABS)[number]["value"];
 
 export default function ProfilePage() {
   usePageTitle("Meu perfil");
   const user = useUserStore((state) => state.user);
   const metrics = useProfileMetrics();
-  const [tab, setTab] = useState<Tab>("overview");
+  // Na URL (?aba=xp) para o topo do app poder abrir direto no histórico.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const tab: Tab = TABS.find(({ value }) => value === searchParams.get("aba"))?.value ?? "overview";
+  const setTab = (next: Tab) => setSearchParams(next === "overview" ? {} : { aba: next }, { replace: true });
 
   if (!user) {
     return (
@@ -35,11 +45,7 @@ export default function ProfilePage() {
           ariaLabel="Seções do perfil"
           value={tab}
           onValueChange={setTab}
-          tabs={[
-            { value: "overview", label: "Visão geral" },
-            { value: "lists", label: "Listas" },
-            { value: "achievements", label: "Conquistas" },
-          ]}
+          tabs={[...TABS]}
         />
 
         <div className="mt-6">
@@ -60,6 +66,7 @@ export default function ProfilePage() {
               </p>
             </section>
           )}
+          {tab === "xp" && <XpTab />}
           {tab === "lists" && (
             <EmptyBlock
               icon={List}

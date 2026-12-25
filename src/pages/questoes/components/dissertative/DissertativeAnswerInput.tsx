@@ -6,9 +6,11 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { createClient } from "@/utils/supabase/client";
 import type { Question, UserList } from "@/types";
+import type { XpGain } from "@/utils/xp";
 
 import AnswerModelResponse from "@/pages/questoes/components/dissertative/AnswerModelResponse";
 import { AnswerExplanation } from "@/pages/questoes/components/dissertative/AnswerExplanation";
+import { useCollectXp } from "@/hooks/user/useXp";
 import { useUserStore } from "@/providers/UserStoreProvider";
 import { toast } from "sonner";
 
@@ -29,6 +31,8 @@ type DissertativeAnswerInputProps = {
 export default function DissertativeAnswerInput({ question, list, answer }: DissertativeAnswerInputProps) {
   const user = useUserStore((state) => state.user);
   const supabase = createClient();
+  const collectXp = useCollectXp();
+  const [xpGained, setXpGained] = useState<XpGain[]>([]);
   const [value, setValue] = useState(answer?.answer_text ?? "");
   const [modelResponse, setModelResponse] = useState<string | null>(answer?.model_answer ?? null);
   const [modelScore, setModelScore] = useState<number | null>(answer?.model_score ?? null);
@@ -72,6 +76,7 @@ export default function DissertativeAnswerInput({ question, list, answer }: Diss
       setIsCorrect(data.is_correct ?? null);
       setAnswerExplanation(data.answer_explanation ?? null);
       setSubmitted(true);
+      collectXp().then(setXpGained);
     } catch (error) {
       console.error("Erro ao enviar resposta:", error);
     } finally {
@@ -138,6 +143,7 @@ export default function DissertativeAnswerInput({ question, list, answer }: Diss
           isCorrect={isCorrect}
           modelResponse={modelResponse}
           modelScore={modelScore}
+          xpGained={xpGained}
         />
       )}
 

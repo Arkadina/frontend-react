@@ -96,7 +96,6 @@ export interface UsersPrivate {
   is_verified: boolean;
   is_email_verified: boolean;
   provider: string;
-  points: number;
   complete: boolean;
   role: "admin" | null;
   cpf?: string | null;

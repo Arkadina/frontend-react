@@ -5,6 +5,7 @@ import { AlertTriangle, ChevronDown, Loader2, RotateCcw, Sparkles } from "lucide
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { useRefreshXp } from "@/hooks/user/useXp";
 import { cn } from "@/lib/utils";
 import { useUserStore } from "@/providers/UserStoreProvider";
 import { createClient } from "@/utils/supabase/client";
@@ -113,6 +114,7 @@ export default function EssayCorrectionPanel({
 }: Props) {
   const supabase = useMemo(() => createClient(), []);
   const user = useUserStore((state) => state.user);
+  const refreshXp = useRefreshXp();
   const [feedback, setFeedback] = useState<EssayFeedback | null>(initialFeedback);
   const [correctedAt, setCorrectedAt] = useState<string | null>(initialCorrectedAt);
   const [currentHash, setCurrentHash] = useState<string | null>(null);
@@ -168,6 +170,7 @@ export default function EssayCorrectionPanel({
       setCorrectedAt(data!.corrected_at);
       setUsage(data!.usage);
       toast.success("Redação corrigida.");
+      refreshXp();
     } finally {
       setIsCorrecting(false);
     }

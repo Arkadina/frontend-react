@@ -2,16 +2,21 @@ import { MathJax } from "better-react-mathjax";
 import { AlertTriangle, CheckIcon } from "lucide-react";
 import DOMPurify from "dompurify";
 
+import XpGained from "@/components/shared/XpGained";
+import type { XpGain } from "@/utils/xp";
+
 function AnswerModelResponse({
   isCorrect,
   modelResponse,
   modelScore,
   id,
+  xpGained,
 }: {
   isCorrect: boolean | null;
   modelResponse: string | null;
   modelScore: number | null;
   id: number;
+  xpGained: XpGain[];
 }) {
   const correct = isCorrect === true;
   const sanitizedModelResponse = modelResponse ? DOMPurify.sanitize(modelResponse) : null;
@@ -20,7 +25,7 @@ function AnswerModelResponse({
     <div
       className={`overflow-hidden rounded-xl border ${correct ? "border-success/25 bg-success/5" : "border-destructive/25 bg-destructive/5"}`}
     >
-      <div className="flex items-center justify-between px-4 py-3.5 sm:px-5 sm:py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-5 sm:py-4">
         <div className="flex min-w-0 items-center gap-3">
           <div
             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${correct ? "bg-success/10 text-success" : "bg-destructive/10 text-destructive"}`}
@@ -40,6 +45,7 @@ function AnswerModelResponse({
             </p>
           </div>
         </div>
+        <XpGained gained={xpGained} />
       </div>
 
       {sanitizedModelResponse && (

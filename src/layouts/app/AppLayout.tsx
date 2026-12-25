@@ -2,6 +2,7 @@ import { Suspense, useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import LevelUpOverlay from "@/components/shared/LevelUpOverlay";
 import PageLoader from "@/components/shared/PageLoader";
 import UserCompleteForm from "@/components/shared/UserCompleteForm";
 import { AppSidebar } from "@/layouts/app/AppSidebar";
@@ -44,6 +45,7 @@ export default function AppLayout() {
           </SidebarProvider>
           <UserCompleteForm />
           <PlansDialog />
+          <LevelUpOverlay />
         </MathJaxProvider>
       </ListStoreProvider>
     </UserStoreProvider>

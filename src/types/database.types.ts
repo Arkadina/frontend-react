@@ -1206,6 +1206,53 @@ export type Database = {
         };
         Relationships: [];
       };
+      xp_events: {
+        Row: {
+          amount: number;
+          created_at: string;
+          id: number;
+          kind: string;
+          meta: Json;
+          ref: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount: number;
+          created_at?: string;
+          id?: number;
+          kind: string;
+          meta?: Json;
+          ref: string;
+          user_id: string;
+        };
+        Update: {
+          amount?: number;
+          created_at?: string;
+          id?: number;
+          kind?: string;
+          meta?: Json;
+          ref?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      xp_rules: {
+        Row: {
+          key: string;
+          value: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          key: string;
+          value: number;
+        };
+        Update: {
+          key?: string;
+          value?: number;
+        };
+        Relationships: [];
+      };
       usernames: {
         Row: {
           created_at: string;
@@ -1733,6 +1780,30 @@ export type Database = {
           today_count: number;
           week_count: number;
           weekly_goal: number | null;
+        }[];
+      };
+      user_xp_summary: {
+        Args: { p_after?: number };
+        Returns: {
+          daily_streak: number;
+          gained: Json;
+          last_event_id: number;
+          total: number;
+          week_xp: number;
+        }[];
+      };
+      ranking: {
+        Args: { p_limit?: number; p_period?: string };
+        Returns: {
+          avatar_url: string | null;
+          is_me: boolean;
+          next_update_in: number;
+          pos: number;
+          previous_pos: number | null;
+          score: number;
+          total_xp: number;
+          user_id: string;
+          username: string | null;
         }[];
       };
       user_activity_summary: {

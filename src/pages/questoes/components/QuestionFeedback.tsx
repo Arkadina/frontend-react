@@ -1,6 +1,7 @@
 import { singleChoiceModel } from "@/constants/alternatives";
-import { Badge } from "@/components/ui/badge";
+import XpGained from "@/components/shared/XpGained";
 import { Button } from "@/components/ui/button";
+import type { XpGain } from "@/utils/xp";
 import { Check, X } from "lucide-react";
 
 type QuestionFeedbackProps = {
@@ -9,6 +10,7 @@ type QuestionFeedbackProps = {
   correctAnswer: number;
   isAnswered?: boolean;
   isSubmitting?: boolean;
+  xpGained: XpGain[];
 };
 
 export default function QuestionFeedback({
@@ -17,6 +19,7 @@ export default function QuestionFeedback({
   correctAnswer,
   isAnswered,
   isSubmitting = false,
+  xpGained,
 }: QuestionFeedbackProps) {
   return (
     <div className="mt-4 flex flex-wrap items-center gap-3 print:hidden">
@@ -29,24 +32,24 @@ export default function QuestionFeedback({
       )}
 
       {isCorrectAnswer !== null && (
-        <div className="flex items-center gap-2">
-          {isCorrectAnswer && (
-            <Badge className="inline-flex items-center gap-1 rounded-full bg-success text-success-foreground px-3 py-1 text-xs">
-              <Check className="h-3 w-3" />
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+          {isCorrectAnswer ? (
+            <span className="inline-flex items-center gap-1 font-semibold text-success">
+              <Check className="size-4 shrink-0" strokeWidth={3} aria-hidden />
               Correta
-            </Badge>
-          )}
-          {!isCorrectAnswer && (
+            </span>
+          ) : (
             <>
-              <Badge className="inline-flex items-center gap-1 rounded-full bg-destructive text-destructive-foreground px-3 py-1 text-xs">
-                <X className="h-3 w-3" />
+              <span className="inline-flex items-center gap-1 font-semibold text-destructive">
+                <X className="size-4 shrink-0" strokeWidth={3} aria-hidden />
                 Incorreta
-              </Badge>
-              <span className="rounded-full text-sm text-foreground">
-                Correta: <span className="ml-1 font-semibold">{singleChoiceModel[correctAnswer]}</span>
+              </span>
+              <span className="text-muted-foreground">
+                Resposta certa: <span className="font-semibold text-foreground">{singleChoiceModel[correctAnswer]}</span>
               </span>
             </>
           )}
+          <XpGained gained={xpGained} />
         </div>
       )}
     </div>

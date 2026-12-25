@@ -16,12 +16,14 @@ import { toast } from "sonner";
 
 import { createClient } from "@/utils/supabase/client";
 import { isDailyLimitError, useQuestionProgress, useRefreshQuestionProgress } from "@/hooks/user/useQuestionProgress";
+import { useCollectXp } from "@/hooks/user/useXp";
 import { useUserStore } from "@/providers/UserStoreProvider";
 import EditContentQuestion from "@/pages/questoes/components/edit/EditContentQuestion";
 import EditAlternativesQuestion from "@/pages/questoes/components/edit/EditAlternativesQuestion";
 import EditQuestionProperties from "@/pages/questoes/components/edit/EditQuestionProperties";
 
 import type { Question, UserList } from "@/types";
+import type { XpGain } from "@/utils/xp";
 
 type QuestionContainerProps = {
   question: Question;
@@ -62,6 +64,8 @@ export const QuestionContainerObjective = ({
 
   const { limitReached, progress } = useQuestionProgress();
   const refreshProgress = useRefreshQuestionProgress();
+  const collectXp = useCollectXp();
+  const [xpGained, setXpGained] = useState<XpGain[]>([]);
   const [isSaving, setIsSaving] = useState(false);
 
   const showLimitToast = useCallback(() => {
@@ -90,6 +94,7 @@ export const QuestionContainerObjective = ({
 
     // TODO: mover para o backend
     setIsSaving(true);
+    setXpGained([]);
     const { error } =
       listId === null
         ? await supabase.from("questions_answer").upsert(answerData, { onConflict: "user_id,question_id" })
@@ -108,6 +113,7 @@ export const QuestionContainerObjective = ({
 
     setIsCorrectAnswer(isCorrect);
     refreshProgress();
+    setXpGained(await collectXp());
   }, [
     selectedAlternative,
     question.correct_answer,
@@ -119,6 +125,7 @@ export const QuestionContainerObjective = ({
     limitReached,
     showLimitToast,
     refreshProgress,
+    collectXp,
   ]);
 
   return (
@@ -163,6 +170,7 @@ export const QuestionContainerObjective = ({
             isCorrectAnswer={isCorrectAnswer}
             correctAnswer={question.correct_answer}
             isAnswered={isAnswered}
+            xpGained={xpGained}
           />
         )}
       </div>

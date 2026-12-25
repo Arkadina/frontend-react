@@ -8,6 +8,7 @@ import HeaderMenu from "@/layouts/app/HeaderMenu";
 import HeaderQuestionCounter from "@/layouts/app/header/HeaderQuestionCounter";
 import HeaderSearchBox from "@/layouts/app/header/HeaderSearchBox";
 import HeaderStreak from "@/layouts/app/header/HeaderStreak";
+import HeaderXp from "@/layouts/app/header/HeaderXp";
 import ThemeSwitcher from "@/layouts/app/header/ThemeSwitcher";
 import UserPlanBadge from "@/layouts/app/header/UserPlanBadge";
 import { useUserStore } from "@/providers/UserStoreProvider";
@@ -44,6 +45,7 @@ export default function Header() {
           <>
             <HeaderQuestionCounter />
             <HeaderStreak />
+            <HeaderXp />
             <div className="mx-1 hidden lg:block">
               <UserPlanBadge plan={user.plan_type} size="sm" />
             </div>
