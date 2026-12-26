@@ -2,9 +2,11 @@ import { useCallback, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 
+import PageHeader from "@/components/shared/PageHeader";
+import SegmentedControl from "@/components/shared/SegmentedControl";
 import { Button } from "@/components/ui/button";
 import { usePageTitle } from "@/hooks/usePageTitle";
-import { cn } from "@/lib/utils";
+import PodiumBackground from "@/pages/ranking/components/PodiumBackground";
 import RankingTable from "@/pages/ranking/components/RankingTable";
 import TopThree from "@/pages/ranking/components/TopThree";
 import UpdateCountdown from "@/pages/ranking/components/UpdateCountdown";
@@ -54,78 +56,39 @@ export default function RankingPage() {
   const handleCountdownEnd = useCallback(() => void refetch(), [refetch]);
 
   return (
-    <div className="w-full pb-16">
-      {/* Palco: o azul do Highus com uma luz atrás do 1º lugar. */}
-      <section className="relative isolate overflow-hidden bg-[#1550e0] text-white dark:bg-[#0d1c4a]">
-        <div
-          aria-hidden
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(38rem 26rem at 50% 62%, rgb(125 165 255 / 0.55), transparent 70%), radial-gradient(50rem 30rem at 100% 0%, rgb(8 22 80 / 0.45), transparent 70%), radial-gradient(50rem 30rem at 0% 0%, rgb(8 22 80 / 0.45), transparent 70%)",
-          }}
-        />
-        <div className="page-container relative pt-7">
-          <div className="flex flex-col items-center gap-5 text-center lg:flex-row lg:justify-between lg:text-left">
-            <div>
-              <h1 className="text-3xl font-bold tracking-tight">Ranking</h1>
-              <p className="mt-1 text-sm text-white/85">{DESCRIPTIONS[period]}</p>
-            </div>
-            <div role="radiogroup" aria-label="Período" className="flex rounded-full bg-black/20 p-1">
-              {PERIODS.map((option) => (
-                <button
-                  key={option.value}
-                  type="button"
-                  role="radio"
-                  aria-checked={period === option.value}
-                  onClick={() => setPeriod(option.value)}
-                  className={cn(
-                    "h-9 rounded-full px-4 text-sm font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-white sm:px-5",
-                    period === option.value ? "bg-white text-blue-700" : "text-white/85 hover:text-white",
-                  )}
-                >
-                  {option.label}
-                </button>
-              ))}
-            </div>
-          </div>
+    <div className="w-full pb-12">
+      <PageHeader
+        breadcrumb={[{ label: "Ranking" }]}
+        title="Ranking"
+        description={DESCRIPTIONS[period]}
+        actions={<SegmentedControl ariaLabel="Período" options={PERIODS} value={period} onChange={setPeriod} />}
+      />
 
-          <div className="mt-6 flex min-h-88 items-end justify-center sm:min-h-116 lg:mt-0">
-            {isPending ? (
-              <Loader2 className="mb-44 size-7 animate-spin text-white/80" aria-label="Carregando ranking" />
-            ) : (
-              !isError && (
-                <div className="w-full">
-                  <TopThree key={period} rows={data.rows.slice(0, 3)} />
-                </div>
-              )
-            )}
+      <div className="page-container">
+        {isPending ? (
+          <div className="flex h-96 items-center justify-center">
+            <Loader2 className="size-6 animate-spin text-muted-foreground" aria-label="Carregando ranking" />
           </div>
-        </div>
-      </section>
-
-      {/* A lista sobe um pouco sobre o palco, na frente dos degraus. */}
-      <div className="relative mx-auto -mt-8 max-w-5xl px-3 sm:px-6">
-        <section className="overflow-hidden rounded-3xl bg-card shadow-[0_-12px_40px_-16px_rgb(8_22_80/0.45)] ring-1 ring-border">
-          {isPending ? (
-            <div className="h-64" />
-          ) : isError ? (
-            <div className="flex flex-col items-center gap-3 py-16 text-sm">
-              <p className="text-muted-foreground">Não foi possível carregar o ranking.</p>
-              <Button variant="outline" size="sm" onClick={() => refetch()}>
-                Tentar de novo
-              </Button>
+        ) : isError ? (
+          <div className="flex flex-col items-center gap-3 py-16 text-sm">
+            <p className="text-muted-foreground">Não foi possível carregar o ranking.</p>
+            <Button variant="outline" size="sm" onClick={() => refetch()}>
+              Tentar de novo
+            </Button>
+          </div>
+        ) : (
+          <section className="mx-auto max-w-5xl overflow-hidden rounded-2xl border border-border bg-card">
+            <div className="relative isolate border-b border-border bg-primary-soft px-2 pt-8 sm:px-6 sm:pt-10">
+              <PodiumBackground />
+              <TopThree key={period} rows={data.rows.slice(0, 3)} />
             </div>
-          ) : (
-            <>
-              <div className="flex items-center justify-between gap-4 px-5 pt-5 pb-4 md:px-8">
-                <h2 className="text-lg font-semibold">Sua posição</h2>
-                <UpdateCountdown key={data.nextUpdate} target={data.nextUpdate} onDone={handleCountdownEnd} />
-              </div>
-              <RankingTable rows={data.rows} limit={LIMIT} />
-            </>
-          )}
-        </section>
+            <div className="flex items-center justify-between gap-4 px-5 pt-5 pb-4 md:px-8">
+              <h2 className="text-lg font-semibold">Sua posição</h2>
+              <UpdateCountdown key={data.nextUpdate} target={data.nextUpdate} onDone={handleCountdownEnd} />
+            </div>
+            <RankingTable rows={data.rows} limit={LIMIT} />
+          </section>
+        )}
       </div>
     </div>
   );

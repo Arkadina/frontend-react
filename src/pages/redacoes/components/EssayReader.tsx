@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, LoaderCircle, PenLine, ScrollText, Sparkles } from "lucide-react";
 
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -12,7 +12,7 @@ function renderMotivatorText(text: string): ReactNode[] {
     const titleMatch = part.match(/^<title>([\s\S]*?)<\/title>$/i);
     if (titleMatch) {
       return (
-        <span key={index} className="block text-center font-semibold text-base">
+        <span key={index} className="block text-center font-semibold">
           {titleMatch[1]}
         </span>
       );
@@ -21,7 +21,7 @@ function renderMotivatorText(text: string): ReactNode[] {
     const refMatch = part.match(/^<ref>([\s\S]*?)<\/ref>$/i);
     if (refMatch) {
       return (
-        <span key={index} className="text-sm">
+        <span key={index} className="text-xs text-muted-foreground">
           {refMatch[1]}
         </span>
       );
@@ -54,6 +54,8 @@ export default function EssayReader({
   hasPreviousEssay = false,
   open,
 }: Props) {
+  const readingRef = useRef<HTMLDivElement>(null);
+
   if (!essay) {
     return;
   }
@@ -77,48 +79,63 @@ export default function EssayReader({
 
   return (
     <Sheet open={open} onOpenChange={(open) => !open && onClose()}>
+      {/* A largura precisa do mesmo prefixo do SheetContent, senão vale a padrão (384px). */}
       <SheetContent
         side="right"
-        className="flex w-full flex-col gap-0 overflow-hidden border-primary/20 bg-card p-0 sm:max-w-2xl"
+        // Sem isto o foco vai para "Próxima", no fim, e o painel abre já rolado.
+        initialFocus={readingRef}
+        className="gap-0 overflow-hidden bg-card p-0 data-[side=right]:w-full data-[side=right]:sm:w-[92vw] data-[side=right]:sm:max-w-3xl"
       >
-        <div className="min-h-0 flex-1 overflow-y-auto">
-          <div className="mx-auto w-full max-w-[68ch] px-5 py-8 sm:px-8 sm:py-10">
-            <SheetHeader>
-              <div className="mb-5 flex items-start gap-3">
-                <div className="mt-1 hidden size-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary-soft-foreground sm:flex">
-                  <ScrollText className="size-5" />
-                </div>
-                <SheetTitle className="text-xl font-semibold leading-[1.15] tracking-tight sm:text-3xl">
-                  {essay.title}
-                </SheetTitle>
+        <div className="flex h-14 shrink-0 items-center border-b border-border pr-14 pl-5 sm:pl-10">
+          <p className="truncate text-sm font-medium text-muted-foreground">
+            <span className="font-semibold text-foreground">
+              {essay.institution} {essay.year}
+            </span>
+            {" · "}
+            {essay.type || "Dissertativo-argumentativo"}
+          </p>
+        </div>
+
+        {/* A key volta a leitura para o começo ao trocar de tema. */}
+        <div key={essay.id} ref={readingRef} tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto outline-none">
+          <div className="px-5 py-7 sm:px-10 sm:py-10">
+            <SheetHeader className="gap-5 p-0">
+              <SheetTitle className="text-xl leading-snug font-bold tracking-tight text-balance sm:text-2xl sm:leading-snug">
+                {essay.title}
+              </SheetTitle>
+              <div className="rounded-2xl bg-primary-soft p-5 sm:p-6">
+                <h3 className="flex items-center gap-2 text-sm font-semibold text-primary-soft-foreground">
+                  <ScrollText className="size-4" aria-hidden />
+                  Proposta
+                </h3>
+                <SheetDescription className="mt-2 text-sm leading-6 whitespace-pre-line text-foreground/85">
+                  {essay.description}
+                </SheetDescription>
               </div>
-              <SheetDescription className="text-sm text-foreground/85">{essay.description}</SheetDescription>
             </SheetHeader>
-            <div className="mt-4 border-t border-border/70 pt-7 sm:mt-6 sm:pt-8">
-              <h3 className="inline-flex items-center gap-2 text-sm font-semibold">
-                <BookOpen className="size-4 text-primary" />
-                <span>Textos motivadores</span>
-                <span className="ml-2 font-normal text-muted-foreground tabular-nums">{textBlocks.length}</span>
+
+            <div className="mt-8">
+              <h3 className="flex items-center gap-2.5 text-base font-semibold">
+                <BookOpen className="size-4.5 text-primary" aria-hidden />
+                Textos motivadores
+                <span className="text-sm font-normal text-muted-foreground tabular-nums">{textBlocks.length}</span>
               </h3>
               <p className="mt-1 text-sm text-muted-foreground">Leia todos antes de escolher o seu ponto de vista.</p>
 
-              <div className="mt-6 space-y-8 sm:mt-8 sm:space-y-10">
+              <div className="mt-7 space-y-8 *:not-first:border-t *:not-first:border-border *:not-first:pt-8">
                 {textBlocks.map((block, index) => {
                   const label = `Texto ${ROMAN[index] ?? index + 1}`;
 
                   return (
                     <section key={`texto-${index}`} aria-labelledby={`texto-${index}`}>
-                      <p
+                      <h4
                         id={`texto-${index}`}
-                        className="inline-flex items-center gap-2 text-sm font-semibold text-primary"
+                        className="inline-flex rounded-full bg-primary-soft px-2.5 py-1 text-xs font-semibold text-primary-soft-foreground"
                       >
-                        <span className="flex size-6 items-center justify-center rounded-md bg-primary-soft text-xs text-primary-soft-foreground">
-                          {index + 1}
-                        </span>
                         {label}
-                      </p>
+                      </h4>
                       {block.text && (
-                        <p className="mt-3 whitespace-pre-line text-base leading-7 text-foreground/80 sm:mt-4 sm:leading-8">
+                        <p className="mt-3 text-sm leading-6 whitespace-pre-line text-foreground/85 sm:text-[15px] sm:leading-7">
                           {renderMotivatorText(block.text)}
                         </p>
                       )}
@@ -129,7 +146,7 @@ export default function EssayReader({
                               key={url}
                               src={url}
                               alt={`Imagem do ${label.toLowerCase()}`}
-                              className="max-h-[520px] w-full rounded-xl border border-border/60 object-contain"
+                              className="mx-auto max-h-[640px] max-w-full rounded-xl border border-border bg-white object-contain"
                             />
                           ))}
                         </div>
@@ -140,7 +157,7 @@ export default function EssayReader({
               </div>
             </div>
 
-            <p className="mt-9 flex items-start gap-2.5 rounded-xl border border-primary/20 bg-primary-soft/70 px-4 py-4 text-sm leading-6 text-primary-soft-foreground/70 sm:mt-12 sm:px-5">
+            <p className="mt-10 flex items-start gap-2.5 border-t border-border pt-6 text-sm leading-6 text-muted-foreground">
               <Sparkles className="mt-0.5 size-4 shrink-0 text-primary" />
               <span>
                 Os textos são ponto de partida, não resposta pronta: construa argumentos próprios e relacione as
@@ -149,12 +166,12 @@ export default function EssayReader({
             </p>
 
             {onSelect && (previousEssay || nextEssay) && (
-              <div className="mt-8 grid gap-3 border-t border-border/70 pt-6 sm:mt-10 sm:grid-cols-2">
+              <div className="mt-8 grid gap-3 sm:grid-cols-2">
                 {previousEssay ? (
                   <button
                     type="button"
                     onClick={() => onSelect(previousEssay.id)}
-                    className="group flex min-w-0 flex-col items-start rounded-xl border border-primary/20 bg-primary-soft/30 px-4 py-3 text-left transition-colors hover:border-primary hover:bg-primary-soft"
+                    className="group flex min-w-0 flex-col items-start rounded-xl border border-border px-4 py-3 text-left transition-colors hover:border-primary/40 hover:bg-muted/50"
                   >
                     <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
                       <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
@@ -169,7 +186,7 @@ export default function EssayReader({
                   <button
                     type="button"
                     onClick={() => onSelect(nextEssay.id)}
-                    className="group flex min-w-0 flex-col items-end rounded-xl border border-primary/20 bg-primary-soft/30 px-4 py-3 text-right transition-colors hover:border-primary hover:bg-primary-soft"
+                    className="group flex min-w-0 flex-col items-end rounded-xl border border-border px-4 py-3 text-right transition-colors hover:border-primary/40 hover:bg-muted/50"
                   >
                     <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
                       Próxima
@@ -183,12 +200,12 @@ export default function EssayReader({
           </div>
         </div>
         {onStartEssay && (
-          <div className="border-t border-border/70 bg-card px-5 py-4 sm:px-8">
+          <div className="shrink-0 border-t border-border bg-card px-5 py-4 sm:flex sm:justify-end sm:px-10">
             <button
               type="button"
               onClick={onStartEssay}
               disabled={isStartingEssay}
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm sm:w-auto font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
             >
               {isStartingEssay ? <LoaderCircle className="size-4 animate-spin" /> : <PenLine className="size-4" />}
               {isStartingEssay

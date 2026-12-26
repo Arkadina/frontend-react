@@ -1,7 +1,6 @@
 import { ChevronDown, ChevronUp } from "lucide-react";
 
 import LevelBadge from "@/components/shared/LevelBadge";
-import { MedalIcon } from "@/components/shared/RankMedal";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import type { RankingRow } from "@/pages/ranking/RankingPage";
@@ -42,11 +41,10 @@ function Row({ row, goal }: { row: RankingRow; goal?: string | null }) {
   return (
     <div className={cn(GRID, "min-h-17 py-3")}>
       <div className="flex flex-col items-start md:flex-row md:items-center md:gap-2.5">
-        {row.pos <= 3 ? (
-          <MedalIcon position={row.pos} label={`${row.pos}º lugar`} className="size-7" />
-        ) : (
-          <span className="font-semibold tabular-nums text-muted-foreground">{formatNumber(row.pos)}</span>
-        )}
+        <span className={cn("font-semibold tabular-nums", row.pos <= 3 ? "text-lg font-bold" : "text-muted-foreground")}>
+          {formatNumber(row.pos)}
+          {row.pos <= 3 && "º"}
+        </span>
         <Variation row={row} />
       </div>
 

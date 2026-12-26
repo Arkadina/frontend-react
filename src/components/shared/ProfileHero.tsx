@@ -1,13 +1,10 @@
 import type { ReactNode } from "react";
 import { BadgeCheck, CalendarDays, type LucideIcon } from "lucide-react";
 
-import RankMedal from "@/components/shared/RankMedal";
 import DialogUpdateAvatar from "@/pages/perfil/components/DialogUpdateAvatar";
 import DialogUpdateBanner from "@/pages/perfil/components/DialogUpdateBanner";
-import { useXp } from "@/hooks/user/useXp";
 import { useUserStore } from "@/providers/UserStoreProvider";
 import { cn } from "@/lib/utils";
-import { levelFor } from "@/utils/xp";
 
 export type ProfileMetric = { label: string; value: string; icon: LucideIcon; iconClassName: string };
 
@@ -20,7 +17,6 @@ type ProfileHeroProps = {
 /** Capa, foto, nome e números da pessoa. Usado no início e no perfil. */
 export default function ProfileHero({ metrics, actions }: ProfileHeroProps) {
   const user = useUserStore((state) => state.user);
-  const xp = useXp();
 
   return (
     <section className="border-b border-border bg-background">
@@ -57,10 +53,9 @@ export default function ProfileHero({ metrics, actions }: ProfileHeroProps) {
                     aria-label="Conta verificada"
                   />
                 )}
-                <RankMedal userId={user?.id} className="size-7" />
               </div>
               <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-muted-foreground sm:justify-start">
-                <span>Estudante{xp && ` · Nível ${levelFor(xp.total)}`}</span>
+                <span>Estudante</span>
                 {user?.created_at && (
                   <span className="flex items-center gap-1.5">
                     <CalendarDays className="size-4" />
